@@ -1,0 +1,25 @@
+env:
+  contexts:
+    - name: dvwa
+      urls:
+        - http://localhost:8081
+      includePaths:
+        - http://localhost:8081.*
+
+jobs:
+
+  - type: spider
+    parameters:
+      context: dvwa
+      maxDuration: 20
+
+  - type: activeScan
+    parameters:
+      context: dvwa
+      maxScanDurationInMins: 30
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/output
+      reportFile: dvwa_full_scan.json

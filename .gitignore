@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 raw/
 *.session
+.ipynb_checkpoints/
+# large generated datasets
+processed/final/*.json
+labeling/auto_labeled/*.csv
