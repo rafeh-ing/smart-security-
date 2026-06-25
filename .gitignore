@@ -7,3 +7,4 @@ raw/
 # large generated datasets
 processed/final/*.json
 labeling/auto_labeled/*.csv
+expectedresults.csv
