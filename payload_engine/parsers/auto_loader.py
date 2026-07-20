@@ -1,35 +1,17 @@
 """
-Automatically imports every parser inside payload_engine.parsers.
+Automatic parser loader
 """
 
-import importlib
-import pkgutil
-
-import payload_engine.parsers as parsers_pkg
-
-
 def load_all_parsers():
-    """
-    Import every *_parser.py file so decorators execute
-    and parsers register automatically.
-    """
 
-    for _, module_name, _ in pkgutil.iter_modules(parsers_pkg.__path__):
+    from .sqlmap_parser import SQLMapParser
+    from .hacktricks_parser import HackTricksParser
+    from .nuclei_parser import NucleiParser
+    from .patt_parser import PATTParser
+    from .seclists_parser import SecListsParser
+    from .xsstrike_parser import XSStrikeParser
+    from .commix_parser import CommixParser
+    from .nosqlmap_parser import NoSQLMapParser
+    from .dalfox_parser import DalfoxParser
 
-        if not module_name.endswith("_parser"):
-            continue
-
-        if module_name in {
-            "base_parser",
-            "repository_parser",
-            "xml_parser",
-            "yaml_parser",
-            "text_parser",
-            "markdown_parser",
-            "source_parser",
-        }:
-            continue
-
-        importlib.import_module(
-            f"payload_engine.parsers.{module_name}"
-        )
+    return True

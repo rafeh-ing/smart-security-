@@ -1,0 +1,9 @@
+streamlit
+plotly
+streamlit-option-menu
+streamlit-extras
+pandas
+numpy
+shap
+xgboost
+scikit-learn

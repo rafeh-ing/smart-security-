@@ -2,12 +2,6 @@
 Universal Markdown Parser
 
 Extracts payloads from Markdown-based offensive security repositories.
-
-Used by:
-- PayloadsAllTheThings
-- HackTricks
-- OWASP WSTG
-- PortSwigger
 """
 
 import re
@@ -25,6 +19,24 @@ class MarkdownParser(BaseParser):
     INLINE_CODE_RE = re.compile(
         r"`([^`\n]{2,500})`"
     )
+
+    # ---------------------------------------------------------
+    # NEW
+    # ---------------------------------------------------------
+
+    def parse(self):
+
+        files = self.discover_files()
+
+        print(
+            f"[{self.SOURCE}] Found {len(files)} markdown files"
+        )
+
+        for file in files:
+
+            self.parse_markdown(file)
+
+        return self.records
 
     # ---------------------------------------------------------
 
@@ -196,10 +208,7 @@ class MarkdownParser(BaseParser):
                 continue
 
             self.create_record(
-
                 payload=payload,
-
                 source=self.SOURCE,
-
                 source_file=str(file),
             )

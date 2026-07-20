@@ -1,0 +1,33 @@
+Feature,Importance
+cat_Security Configuration,0.75284094
+cat_Other,0.15844187
+alerts_on_endpoint,0.028711366
+distinct_params_on_endpoint,0.009889755
+risk_score,0.007918709
+source_owasp_benchmark,0.0054729814
+cat_crypto,0.0053536226
+evidence_length,0.0039756047
+cat_Authentication/Session,0.0035200014
+cat_securecookie,0.0026165145
+cat_cmdi,0.0022661334
+param_loc_body_or_header,0.002170888
+confidence_score,0.0018491625
+cat_Information Disclosure,0.0017393448
+cat_trustbound,0.0015309756
+cat_weakrand,0.0014818346
+cat_sqli,0.001469783
+has_xss_marker,0.001430365
+has_cwe,0.0013805436
+cat_xss,0.0012717026
+method_GET,0.0009605172
+cat_Security Header,0.0007992021
+cat_pathtraver,0.0006616336
+cat_xpathi,0.0006611146
+cat_hash,0.0005645359
+cat_ldapi,0.0005334687
+method_POST,0.00048744623
+payload_reflected,0.0
+param_loc_query,0.0
+method_UNKNOWN,0.0
+has_evidence,0.0
+source_self_scan,0.0

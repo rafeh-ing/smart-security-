@@ -1,0 +1,167 @@
+"""
+verify_xss.py — XSS Verification Module (XSStrike v3.1.5)
+"""
+
+import os
+import re
+import subprocess
+import argparse
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
+
+XSSTRIKE_PATH: str = os.environ.get(
+    "XSSTRIKE_PATH",
+    str(Path.home() / "XSStrike" / "xsstrike.py"),
+)
+
+DEFAULT_TIMEOUT: int = int(os.environ.get("XSSTRIKE_TIMEOUT", "180"))
+
+CONFIRMED_PATTERNS: list[str] = [
+    "vuln",
+    "xss confirmed",
+    "payload worked",
+    "vulnerable",
+    "attack vector",
+]
+
+REJECTED_PATTERNS: list[str] = [
+    "no xss found",
+    "no vulnerabilities found",
+    "nothing found",
+    "not vulnerable",
+    "parameter doesn't seem to be injectable",
+]
+
+# XSStrike v3.1.5 known error conditions that mean "could not scan" not "not vulnerable"
+ERROR_PATTERNS: list[str] = [
+    "unable to connect to the target",
+    "valueerror: invalid literal for int",   # v3.1.5 wafDetector crash on None status
+    "connection refused",
+    "traceback (most recent call last)",
+    "requests.exceptions",
+]
+
+_PAYLOAD_RE = re.compile(r"(?:payload[:\s]+|attack vector[:\s]+|vuln[:\s]+)(.+)", re.IGNORECASE)
+_CONTEXT_RE = re.compile(r"reflections?\s+(?:found\s+)?in[:\s]+(\w+)", re.IGNORECASE)
+
+
+def _ensure_param_in_url(url: str, param: str | None) -> str:
+    if not param:
+        return url
+    parsed = urlparse(url)
+    qs = parse_qs(parsed.query, keep_blank_values=True)
+    if param not in qs:
+        qs[param] = ["test"]
+        new_query = urlencode(qs, doseq=True)
+        parsed = parsed._replace(query=new_query)
+        return urlunparse(parsed)
+    return url
+
+
+def verify_xss(url, param=None, cookie=None, timeout=DEFAULT_TIMEOUT, crawl=False, blind=False):
+    xsstrike = Path(XSSTRIKE_PATH)
+    if not xsstrike.exists():
+        return {
+            "status": "Error", "tool": "xsstrike", "payload": None, "context": None,
+            "reason": f"XSStrike not found at '{XSSTRIKE_PATH}'. "
+                      "Clone: git clone https://github.com/s0md3v/XSStrike.git",
+            "raw_output": "",
+        }
+
+    target_url = _ensure_param_in_url(url, param)
+
+    cmd = [
+        "python3", str(xsstrike),
+        "-u", target_url,
+        "--skip",
+        "--skip-dom",
+        "--timeout", "10",
+    ]
+
+    if cookie:
+        cmd += ["--headers", f"Cookie: {cookie}"]
+    if crawl:
+        cmd += ["--crawl"]
+    if blind:
+        cmd += ["--blind"]
+
+    raw_output = ""
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        raw_output = (result.stdout or "") + (result.stderr or "")
+    except subprocess.TimeoutExpired:
+        return {"status": "Unknown", "tool": "xsstrike", "payload": None, "context": None,
+                "reason": f"XSStrike timed out after {timeout}s", "raw_output": raw_output}
+    except FileNotFoundError:
+        return {"status": "Error", "tool": "xsstrike", "payload": None, "context": None,
+                "reason": "python3 not found in PATH", "raw_output": ""}
+    except Exception as exc:
+        return {"status": "Error", "tool": "xsstrike", "payload": None, "context": None,
+                "reason": str(exc), "raw_output": raw_output}
+
+    lower_out = raw_output.lower()
+
+    # Check for XSStrike crashes / connection failures FIRST
+    # These are not "not vulnerable" — they mean the scan could not run
+    if any(p in lower_out for p in ERROR_PATTERNS):
+        reason = "connection_failed"
+        if "valueerror" in lower_out:
+            reason = "xsstrike_crash_wafdetector_none_status (v3.1.5 bug — target unreachable)"
+        return {
+            "status": "Error", "tool": "xsstrike", "payload": None, "context": None,
+            "reason": reason, "raw_output": raw_output,
+        }
+
+    confirmed = any(p in lower_out for p in CONFIRMED_PATTERNS)
+    rejected  = any(p in lower_out for p in REJECTED_PATTERNS)
+
+    payload = None
+    m = _PAYLOAD_RE.search(raw_output)
+    if m:
+        payload = m.group(1).strip()
+
+    context = None
+    m = _CONTEXT_RE.search(raw_output)
+    if m:
+        context = m.group(1).strip()
+
+    if confirmed:
+        return {"status": "Confirmed", "tool": "xsstrike", "payload": payload,
+                "context": context, "reason": None, "raw_output": raw_output}
+    elif rejected:
+        return {"status": "Rejected", "tool": "xsstrike", "payload": None,
+                "context": None, "reason": None, "raw_output": raw_output}
+    else:
+        return {"status": "Unknown", "tool": "xsstrike", "payload": payload,
+                "context": context, "reason": "ambiguous_output", "raw_output": raw_output}
+
+
+def is_xss_alert(alert_name: str) -> bool:
+    alert_lower = alert_name.lower()
+    return any(kw in alert_lower for kw in [
+        "cross site scripting", "xss", "reflected xss",
+        "stored xss", "dom xss", "persistent xss",
+    ])
+
+
+if __name__ == "__main__":
+    import json
+
+    parser = argparse.ArgumentParser(description="Verify XSS alert using XSStrike v3.1.5.")
+    parser.add_argument("--url",     required=True)
+    parser.add_argument("--param",   default=None)
+    parser.add_argument("--cookie",  default=None)
+    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+    parser.add_argument("--crawl",   action="store_true")
+    parser.add_argument("--blind",   action="store_true")
+    args = parser.parse_args()
+
+    print(f"[*] Running XSStrike v3.1.5 against: {args.url}")
+    if args.param:
+        print(f"[*] Focusing on parameter: {args.param}")
+
+    result = verify_xss(args.url, param=args.param, cookie=args.cookie,
+                        timeout=args.timeout, crawl=args.crawl, blind=args.blind)
+    print("\n[+] Result:")
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result["status"] == "Confirmed" else 1)

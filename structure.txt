@@ -1,0 +1,994 @@
+===== main.py =====
+./venv/lib/python3.13/site-packages/pip/_internal/main.py
+./venv/lib/python3.13/site-packages/pip/_internal/cli/main.py
+./venv/lib/python3.13/site-packages/scipy/_lib/cobyqa/main.py
+./venv/lib/python3.13/site-packages/_pytest/main.py
+./venv/lib/python3.13/site-packages/numba/testing/main.py
+./payload_engine/raw/commix/src/core/main.py
+
+===== app.py =====
+./venv/lib/python3.13/site-packages/prompt_toolkit/filters/app.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/app.py
+./venv/lib/python3.13/site-packages/jupyter_console/app.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/app.py
+./venv/lib/python3.13/site-packages/notebook/app.py
+./payload_engine/api/app.py
+./ui/app.py
+
+===== api/backend/server =====
+./venv/lib/python3.13/site-packages/pip/_vendor/platformdirs/api.py
+./venv/lib/python3.13/site-packages/pip/_vendor/requests/api.py
+./venv/lib/python3.13/site-packages/pip/_vendor/truststore/_api.py
+./venv/lib/python3.13/site-packages/websocket/tests/echo-server.py
+./venv/lib/python3.13/site-packages/tornado/httpserver.py
+./venv/lib/python3.13/site-packages/tornado/tcpserver.py
+./venv/lib/python3.13/site-packages/tornado/test/httpserver_test.py
+./venv/lib/python3.13/site-packages/tornado/test/tcpserver_test.py
+./venv/lib/python3.13/site-packages/setuptools/_vendor/platformdirs/api.py
+./venv/lib/python3.13/site-packages/zmq/backend/__init__.py
+./venv/lib/python3.13/site-packages/zmq/backend/select.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/__init__.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/_poll.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/context.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/devices.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/error.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/message.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/socket.py
+./venv/lib/python3.13/site-packages/zmq/backend/cffi/utils.py
+./venv/lib/python3.13/site-packages/zmq/backend/cython/__init__.py
+./venv/lib/python3.13/site-packages/zmq/backend/cython/_zmq.py
+./venv/lib/python3.13/site-packages/zmq/utils/jsonapi.py
+./venv/lib/python3.13/site-packages/platformdirs/api.py
+./venv/lib/python3.13/site-packages/numpy/_array_api_info.py
+./venv/lib/python3.13/site-packages/numpy/_core/tests/test_api.py
+./venv/lib/python3.13/site-packages/numpy/_core/tests/test_array_api_info.py
+./venv/lib/python3.13/site-packages/numpy/_core/tests/test_limited_api.py
+./venv/lib/python3.13/site-packages/numpy/_core/tests/examples/limited_api/setup.py
+./venv/lib/python3.13/site-packages/numpy/f2py/capi_maps.py
+./venv/lib/python3.13/site-packages/numpy/f2py/_backends/__init__.py
+./venv/lib/python3.13/site-packages/numpy/f2py/_backends/_backend.py
+./venv/lib/python3.13/site-packages/numpy/f2py/_backends/_distutils.py
+./venv/lib/python3.13/site-packages/numpy/f2py/_backends/_meson.py
+./venv/lib/python3.13/site-packages/numpy/f2py/tests/test_capi_maps.py
+./venv/lib/python3.13/site-packages/numpy/tests/test_public_api.py
+./venv/lib/python3.13/site-packages/joblib/_parallel_backends.py
+./venv/lib/python3.13/site-packages/joblib/_store_backends.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/__init__.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/_posix_reduction.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/_win_reduction.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/fork_exec.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/popen_loky_posix.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/popen_loky_win32.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/process.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/queues.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/reduction.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/resource_tracker.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/spawn.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/synchronize.py
+./venv/lib/python3.13/site-packages/joblib/externals/loky/backend/utils.py
+./venv/lib/python3.13/site-packages/joblib/test/test_store_backends.py
+./venv/lib/python3.13/site-packages/debugpy/public_api.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_api.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_extension_api.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/pydevd_attach_to_process/winappdbg/win32/advapi32.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/pydevd_attach_to_process/winappdbg/win32/psapi.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/pydevd_attach_to_process/winappdbg/win32/shlwapi.py
+./venv/lib/python3.13/site-packages/debugpy/_vendored/pydevd/pydevd_attach_to_process/winappdbg/win32/wtsapi32.py
+./venv/lib/python3.13/site-packages/debugpy/adapter/servers.py
+./venv/lib/python3.13/site-packages/debugpy/launcher/winapi.py
+./venv/lib/python3.13/site-packages/debugpy/server/__init__.py
+./venv/lib/python3.13/site-packages/debugpy/server/api.py
+./venv/lib/python3.13/site-packages/debugpy/server/attach_pid_injected.py
+./venv/lib/python3.13/site-packages/debugpy/server/cli.py
+./venv/lib/python3.13/site-packages/charset_normalizer/api.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_array_api.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_array_api_compat_vendor.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_array_api_docs_tables.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_array_api_no_0d.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_array_api_override.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_public_api.py
+./venv/lib/python3.13/site-packages/scipy/_lib/_uarray/_backend.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/_internal.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/_aliases.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/_fft.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/_helpers.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/_linalg.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/common/_typing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/_aliases.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/_info.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/_typing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/fft.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/cupy/linalg.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/array/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/array/_aliases.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/array/_info.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/array/fft.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/dask/array/linalg.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/_aliases.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/_info.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/_typing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/fft.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/numpy/linalg.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/_aliases.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/_info.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/_typing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/fft.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_compat/torch/linalg.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_delegation.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/testing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_at.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_backends.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_funcs.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_lazy.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_testing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_utils/__init__.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_utils/_compat.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_utils/_helpers.py
+./venv/lib/python3.13/site-packages/scipy/_lib/array_api_extra/_lib/_utils/_typing.py
+./venv/lib/python3.13/site-packages/scipy/_lib/tests/test_array_api.py
+./venv/lib/python3.13/site-packages/scipy/_lib/tests/test_public_api.py
+./venv/lib/python3.13/site-packages/scipy/fft/_backend.py
+./venv/lib/python3.13/site-packages/scipy/fft/_basic_backend.py
+./venv/lib/python3.13/site-packages/scipy/fft/_debug_backends.py
+./venv/lib/python3.13/site-packages/scipy/fft/_fftlog_backend.py
+./venv/lib/python3.13/site-packages/scipy/fft/_realtransforms_backend.py
+./venv/lib/python3.13/site-packages/scipy/fft/tests/mock_backend.py
+./venv/lib/python3.13/site-packages/scipy/fft/tests/test_backend.py
+./venv/lib/python3.13/site-packages/scipy/ndimage/_ndimage_api.py
+./venv/lib/python3.13/site-packages/scipy/ndimage/_support_alternative_backends.py
+./venv/lib/python3.13/site-packages/scipy/ndimage/tests/test_c_api.py
+./venv/lib/python3.13/site-packages/scipy/signal/_signal_api.py
+./venv/lib/python3.13/site-packages/scipy/signal/_support_alternative_backends.py
+./venv/lib/python3.13/site-packages/scipy/sparse/tests/test_array_api.py
+./venv/lib/python3.13/site-packages/scipy/special/_support_alternative_backends.py
+./venv/lib/python3.13/site-packages/scipy/special/tests/test_support_alternative_backends.py
+./venv/lib/python3.13/site-packages/requests/api.py
+./venv/lib/python3.13/site-packages/_pytest/python_api.py
+./venv/lib/python3.13/site-packages/prompt_toolkit/contrib/ssh/server.py
+./venv/lib/python3.13/site-packages/prompt_toolkit/contrib/telnet/server.py
+./venv/lib/python3.13/site-packages/numba/core/pythonapi.py
+./venv/lib/python3.13/site-packages/numba/cuda/api.py
+./venv/lib/python3.13/site-packages/numba/cuda/api_util.py
+./venv/lib/python3.13/site-packages/numba/cuda/cudadrv/drvapi.py
+./venv/lib/python3.13/site-packages/numba/cuda/cudadrv/rtapi.py
+./venv/lib/python3.13/site-packages/numba/cuda/simulator/api.py
+./venv/lib/python3.13/site-packages/numba/cuda/simulator/kernelapi.py
+./venv/lib/python3.13/site-packages/numba/cuda/simulator/cudadrv/drvapi.py
+./venv/lib/python3.13/site-packages/numba/tests/test_api.py
+./venv/lib/python3.13/site-packages/numba/tests/test_parallel_backend.py
+./venv/lib/python3.13/site-packages/numba/tests/test_pythonapi.py
+./venv/lib/python3.13/site-packages/numba/tests/threading_backend_usecases.py
+./venv/lib/python3.13/site-packages/matplotlib_inline/backend_inline.py
+./venv/lib/python3.13/site-packages/jedi/api/__init__.py
+./venv/lib/python3.13/site-packages/jedi/api/classes.py
+./venv/lib/python3.13/site-packages/jedi/api/completion.py
+./venv/lib/python3.13/site-packages/jedi/api/completion_cache.py
+./venv/lib/python3.13/site-packages/jedi/api/environment.py
+./venv/lib/python3.13/site-packages/jedi/api/errors.py
+./venv/lib/python3.13/site-packages/jedi/api/exceptions.py
+./venv/lib/python3.13/site-packages/jedi/api/file_name.py
+./venv/lib/python3.13/site-packages/jedi/api/helpers.py
+./venv/lib/python3.13/site-packages/jedi/api/interpreter.py
+./venv/lib/python3.13/site-packages/jedi/api/keywords.py
+./venv/lib/python3.13/site-packages/jedi/api/project.py
+./venv/lib/python3.13/site-packages/jedi/api/replstartup.py
+./venv/lib/python3.13/site-packages/jedi/api/strings.py
+./venv/lib/python3.13/site-packages/jedi/api/refactoring/__init__.py
+./venv/lib/python3.13/site-packages/jedi/api/refactoring/extract.py
+./venv/lib/python3.13/site-packages/httpcore/_api.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/__init__.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/anyio.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/auto.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/base.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/mock.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/sync.py
+./venv/lib/python3.13/site-packages/httpcore/_backends/trio.py
+./venv/lib/python3.13/site-packages/cffi/api.py
+./venv/lib/python3.13/site-packages/cffi/backend_ctypes.py
+./venv/lib/python3.13/site-packages/anyio/_backends/__init__.py
+./venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py
+./venv/lib/python3.13/site-packages/anyio/_backends/_trio.py
+./venv/lib/python3.13/site-packages/zapv2/openapi.py
+./venv/lib/python3.13/site-packages/sklearn/externals/_array_api_compat_vendor.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/_internal.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/_aliases.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/_fft.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/_helpers.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/_linalg.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/common/_typing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/_aliases.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/_info.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/_typing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/fft.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/cupy/linalg.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/array/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/array/_aliases.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/array/_info.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/array/fft.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/dask/array/linalg.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/_aliases.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/_info.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/_typing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/fft.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/numpy/linalg.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/_aliases.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/_info.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/_typing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/fft.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_compat/torch/linalg.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_delegation.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/testing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_at.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_backends.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_funcs.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_lazy.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_testing.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_utils/__init__.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_utils/_compat.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_utils/_helpers.py
+./venv/lib/python3.13/site-packages/sklearn/externals/array_api_extra/_lib/_utils/_typing.py
+./venv/lib/python3.13/site-packages/sklearn/utils/_array_api.py
+./venv/lib/python3.13/site-packages/sklearn/utils/tests/test_array_api.py
+./venv/lib/python3.13/site-packages/pandas/api/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/internals.py
+./venv/lib/python3.13/site-packages/pandas/api/executors/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/extensions/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/indexers/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/interchange/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/types/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/typing/__init__.py
+./venv/lib/python3.13/site-packages/pandas/api/typing/aliases.py
+./venv/lib/python3.13/site-packages/pandas/core/api.py
+./venv/lib/python3.13/site-packages/pandas/core/computation/api.py
+./venv/lib/python3.13/site-packages/pandas/core/dtypes/api.py
+./venv/lib/python3.13/site-packages/pandas/core/indexes/api.py
+./venv/lib/python3.13/site-packages/pandas/core/internals/api.py
+./venv/lib/python3.13/site-packages/pandas/core/reshape/api.py
+./venv/lib/python3.13/site-packages/pandas/core/sparse/api.py
+./venv/lib/python3.13/site-packages/pandas/io/api.py
+./venv/lib/python3.13/site-packages/pandas/tests/api/__init__.py
+./venv/lib/python3.13/site-packages/pandas/tests/api/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/api/test_types.py
+./venv/lib/python3.13/site-packages/pandas/tests/arrays/categorical/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/extension/base/reshaping.py
+./venv/lib/python3.13/site-packages/pandas/tests/frame/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/groupby/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/internals/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/plotting/test_backend.py
+./venv/lib/python3.13/site-packages/pandas/tests/resample/test_resample_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/series/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/strings/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/tslibs/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tests/window/test_api.py
+./venv/lib/python3.13/site-packages/pandas/tseries/api.py
+./venv/lib/python3.13/site-packages/matplotlib/backend_bases.py
+./venv/lib/python3.13/site-packages/matplotlib/backend_managers.py
+./venv/lib/python3.13/site-packages/matplotlib/backend_tools.py
+./venv/lib/python3.13/site-packages/matplotlib/_api/__init__.py
+./venv/lib/python3.13/site-packages/matplotlib/_api/deprecation.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/__init__.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/_backend_gtk.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/_backend_pdf_ps.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/_backend_tk.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_cairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk3.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk3agg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk3cairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk4.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk4agg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_gtk4cairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_macosx.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_mixed.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_nbagg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_pdf.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_pgf.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_ps.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qt.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qt5.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qt5agg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qt5cairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qtagg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_qtcairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_svg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_template.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_tkagg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_tkcairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_webagg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_webagg_core.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_wx.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_wxagg.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/backend_wxcairo.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/qt_compat.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/registry.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/qt_editor/__init__.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/qt_editor/_formlayout.py
+./venv/lib/python3.13/site-packages/matplotlib/backends/qt_editor/figureoptions.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_api.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_bases.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_cairo.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_gtk3.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_inline.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_macosx.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_nbagg.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_pdf.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_pgf.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_ps.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_qt.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_registry.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_svg.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_template.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_tk.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_tools.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backend_webagg.py
+./venv/lib/python3.13/site-packages/matplotlib/tests/test_backends_interactive.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/_version.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/api_handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/app.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/base.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server_terminals/terminalmanager.py
+./venv/lib/python3.13/site-packages/httpx/_api.py
+./venv/lib/python3.13/site-packages/arrow/api.py
+./venv/lib/python3.13/site-packages/ipykernel/pylab/backend_inline.py
+./venv/lib/python3.13/site-packages/jupyter_server/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/__main__.py
+./venv/lib/python3.13/site-packages/jupyter_server/_sysinfo.py
+./venv/lib/python3.13/site-packages/jupyter_server/_tz.py
+./venv/lib/python3.13/site-packages/jupyter_server/_version.py
+./venv/lib/python3.13/site-packages/jupyter_server/config_manager.py
+./venv/lib/python3.13/site-packages/jupyter_server/log.py
+./venv/lib/python3.13/site-packages/jupyter_server/pytest_plugin.py
+./venv/lib/python3.13/site-packages/jupyter_server/serverapp.py
+./venv/lib/python3.13/site-packages/jupyter_server/traittypes.py
+./venv/lib/python3.13/site-packages/jupyter_server/transutils.py
+./venv/lib/python3.13/site-packages/jupyter_server/utils.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/__main__.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/authorizer.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/decorator.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/identity.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/login.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/logout.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/security.py
+./venv/lib/python3.13/site-packages/jupyter_server/auth/utils.py
+./venv/lib/python3.13/site-packages/jupyter_server/base/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/base/call_context.py
+./venv/lib/python3.13/site-packages/jupyter_server/base/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/base/websocket.py
+./venv/lib/python3.13/site-packages/jupyter_server/base/zmqhandlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/application.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/config.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/handler.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/manager.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/serverextension.py
+./venv/lib/python3.13/site-packages/jupyter_server/extension/utils.py
+./venv/lib/python3.13/site-packages/jupyter_server/files/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/files/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/gateway/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/gateway/connections.py
+./venv/lib/python3.13/site-packages/jupyter_server/gateway/gateway_client.py
+./venv/lib/python3.13/site-packages/jupyter_server/gateway/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/gateway/managers.py
+./venv/lib/python3.13/site-packages/jupyter_server/i18n/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/kernelspecs/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/kernelspecs/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/nbconvert/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/nbconvert/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/prometheus/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/prometheus/log_functions.py
+./venv/lib/python3.13/site-packages/jupyter_server/prometheus/metrics.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/shutdown.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/api/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/api/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/config/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/config/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/config/manager.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/checkpoints.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/filecheckpoints.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/fileio.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/filemanager.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/largefilemanager.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/contents/manager.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/events/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/events/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/kernelmanager.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/websocket.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/connection/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/connection/abc.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/connection/base.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernels/connection/channels.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernelspecs/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/kernelspecs/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/nbconvert/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/nbconvert/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/security/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/security/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/sessions/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/sessions/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/services/sessions/sessionmanager.py
+./venv/lib/python3.13/site-packages/jupyter_server/terminal/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/terminal/api_handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/terminal/handlers.py
+./venv/lib/python3.13/site-packages/jupyter_server/terminal/terminalmanager.py
+./venv/lib/python3.13/site-packages/jupyter_server/view/__init__.py
+./venv/lib/python3.13/site-packages/jupyter_server/view/handlers.py
+./venv/lib/python3.13/site-packages/notebook_shim/nbserver.py
+./venv/lib/python3.13/site-packages/notebook_shim/tests/confs/jupyter_server_config.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/__init__.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/__main__.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/_version.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/app.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/config.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/handlers.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/licenses_app.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/licenses_handler.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/listings_handler.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/process.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/process_app.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/pytest_plugin.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/server.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/settings_handler.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/settings_utils.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/spec.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/test_utils.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/themes_handler.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/translation_utils.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/translations_handler.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/workspaces_app.py
+./venv/lib/python3.13/site-packages/jupyterlab_server/workspaces_handler.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/serverextension.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/bash_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/dockerfile_language_server_nodejs.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/javascript_typescript_langserver.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/jedi_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/julia_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/python_lsp_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/r_languageserver.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/sql_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/typescript_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/unified_language_server.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/vscode_css_languageserver.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/vscode_html_languageserver.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/vscode_json_languageserver.py
+./venv/lib/python3.13/site-packages/jupyter_lsp/specs/yaml_language_server.py
+./venv/lib/python3.13/site-packages/jupyterlab/serverextension.py
+./venv/lib/python3.13/site-packages/jupyterlab/tests/test_build_api.py
+./payload_engine/raw/sqlmap/extra/vulnserver/__init__.py
+./payload_engine/raw/sqlmap/extra/vulnserver/vulnserver.py
+./payload_engine/raw/sqlmap/lib/parse/openapi.py
+./payload_engine/raw/sqlmap/lib/utils/api.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/__init__.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/connector.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/enumeration.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/filesystem.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/fingerprint.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/syntax.py
+./payload_engine/raw/sqlmap/plugins/dbms/mssqlserver/takeover.py
+./payload_engine/raw/sqlmap/sqlmapapi.py
+./payload_engine/raw/sqlmap/tests/test_api.py
+./payload_engine/raw/sqlmap/tests/test_dns_server.py
+./payload_engine/raw/sqlmap/tests/test_openapi.py
+./payload_engine/raw/sqlmap/tests/test_openapi_drift.py
+./payload_engine/api/__init__.py
+./payload_engine/api/config.py
+./payload_engine/api/loader.py
+./payload_engine/api/inference.py
+./payload_engine/api/schemas.py
+./payload_engine/api/app.py
+
+===== tree =====
+.
+├── attach_benchmark_labels.py
+├── backups
+│   ├── processed_initial
+│   │   ├── features
+│   │   └── normalized
+│   └── raw_initial
+│       └── burp_exports
+├── data
+├── deploy_benchmark_check.sh
+├── deploy_benchmark.sh
+├── docs
+│   ├── dataset
+│   │   └── README.md
+│   └── methodology
+│       └── pipeline.md
+├── expectedresults.csv
+├── exports
+├── final
+├── labeling
+│   ├── auto_labeled
+│   │   └── labeled_dataset_combined.csv
+│   └── reviewed
+├── models
+│   ├── attack_family_encoder.joblib
+│   ├── label_encoders.joblib
+│   ├── payload_label_encoder.pkl
+│   ├── payload_xgboost.pkl
+│   ├── semantic_features.joblib
+│   ├── semantic_xgboost.joblib
+│   ├── xgboost.pkl
+│   └── xgboost_strict.pkl
+├── notebooks
+│   ├── 01_dataset_overview.ipynb
+│   ├── 02_data_quality.ipynb
+│   ├── 03b_benchmark_integration.ipynb
+│   ├── 03_label_analysis.ipynb
+│   ├──  04_noise_reduction.ipynb
+│   ├── 05b_Add_source_app.ipynb
+│   ├── 05_feature_engineering.ipynb
+│   ├── 06_random_forest.ipynb
+│   ├── 07-XGBoost comparison.ipynb
+│   ├── 08b_Leave-One-Application-Out Generalization Evaluation.ipynb
+│   ├── 08 - Final Model Evaluation.ipynb
+│   ├── 09b_feature_ablation.ipynb
+│   ├── 09_Robust_Model_Evaluation-v1.ipynb
+│   ├── 09_Robust_Model_Evaluation_v2.ipynb
+│   ├── 10b_Model Explainability.ipynb
+│   ├── 10_Security_Feature_Model.ipynb
+│   ├── 11_Advanced Model Optimization.ipynb
+│   ├── 12_ml_inference.ipynb
+│   ├── 13_verification_dispatcher.ipynb
+│   ├── 14b_Final_Platform_Dataset.ipynb
+│   ├── 14_payload_recommendation.ipynb
+│   ├── best_grid_params.json
+│   ├── category_distribution.png
+│   ├── data
+│   │   └── sqli_payload_knowledge_base.csv
+│   ├── example.db
+│   ├── PayloadsAllTheThings
+│   │   ├── Account Takeover
+│   │   ├── API Key Leaks
+│   │   ├── Brute Force Rate Limit
+│   │   ├── Business Logic Errors
+│   │   ├── Clickjacking
+│   │   ├── Client Side Path Traversal
+│   │   ├── Command Injection
+│   │   ├── CONTRIBUTING.md
+│   │   ├── CORS Misconfiguration
+│   │   ├── CRLF Injection
+│   │   ├── Cross-Site Request Forgery
+│   │   ├── CSS Injection
+│   │   ├── CSV Injection
+│   │   ├── custom.css
+│   │   ├── CVE Exploits
+│   │   ├── Denial of Service
+│   │   ├── Dependency Confusion
+│   │   ├── Directory Traversal
+│   │   ├── DISCLAIMER.md
+│   │   ├── DNS Rebinding
+│   │   ├── DOM Clobbering
+│   │   ├── Encoding Transformations
+│   │   ├── External Variable Modification
+│   │   ├── File Inclusion
+│   │   ├── Google Web Toolkit
+│   │   ├── GraphQL Injection
+│   │   ├── Headless Browser
+│   │   ├── Hidden Parameters
+│   │   ├── HTTP Parameter Pollution
+│   │   ├── Insecure Deserialization
+│   │   ├── Insecure Direct Object References
+│   │   ├── Insecure Management Interface
+│   │   ├── Insecure Randomness
+│   │   ├── Insecure Source Code Management
+│   │   ├── Java RMI
+│   │   ├── JSON Web Token
+│   │   ├── LaTeX Injection
+│   │   ├── LDAP Injection
+│   │   ├── _LEARNING_AND_SOCIALS
+│   │   ├── LICENSE
+│   │   ├── Mass Assignment
+│   │   ├── Methodology and Resources
+│   │   ├── mkdocs.yml
+│   │   ├── NoSQL Injection
+│   │   ├── OAuth Misconfiguration
+│   │   ├── Open Redirect
+│   │   ├── ORM Leak
+│   │   ├── Prompt Injection
+│   │   ├── Prototype Pollution
+│   │   ├── Race Condition
+│   │   ├── README.md
+│   │   ├── Regular Expression
+│   │   ├── Request Smuggling
+│   │   ├── Reverse Proxy Misconfigurations
+│   │   ├── SAML Injection
+│   │   ├── Server Side Include Injection
+│   │   ├── Server Side Request Forgery
+│   │   ├── Server Side Template Injection
+│   │   ├── SQL Injection
+│   │   ├── Tabnabbing
+│   │   ├── _template_vuln
+│   │   ├── Type Juggling
+│   │   ├── Upload Insecure Files
+│   │   ├── Virtual Hosts
+│   │   ├── Web Cache Deception
+│   │   ├── Web Sockets
+│   │   ├── XPATH Injection
+│   │   ├── XS-Leak
+│   │   ├── XSLT Injection
+│   │   ├── XSS Injection
+│   │   ├── XXE Injection
+│   │   └── Zip Slip
+│   ├── Untitled.ipynb
+│   ├── verification_verdict_distribution.png
+│   ├── X_test.csv
+│   ├── X_train.csv
+│   ├── y_test.csv
+│   └── y_train.csv
+├── payload_engine
+│   ├── api
+│   │   ├── app.py
+│   │   ├── config.py
+│   │   ├── inference.py
+│   │   ├── __init__.py
+│   │   ├── loader.py
+│   │   ├── __pycache__
+│   │   └── schemas.py
+│   ├── artifacts
+│   │   ├── payload_embeddings.npy
+│   │   ├── payload_index.faiss
+│   │   ├── payload_metadata.csv
+│   │   └── payload_metadata.json
+│   ├── classifiers
+│   │   ├── attack_classifier.py
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   ├── config.py
+│   ├── data
+│   │   └── sqli_payload_knowledge_base_v1.csv
+│   ├── dataset
+│   │   ├── builder.py
+│   │   ├── deduplicator.py
+│   │   ├── exporter.py
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   └── validator.py
+│   ├── enrichers
+│   │   ├── base_enricher.py
+│   │   ├── category_enricher.py
+│   │   ├── dbms_enricher.py
+│   │   ├── enrichment_pipeline.py
+│   │   ├── __init__.py
+│   │   └── __pycache__
+│   ├── exports
+│   ├── filters
+│   │   ├── __init__.py
+│   │   ├── payload_filter.py
+│   │   └── __pycache__
+│   ├── __init__.py
+│   ├── models
+│   ├── normalizers
+│   │   ├── __init__.py
+│   │   ├── payload_normalizer.py
+│   │   └── __pycache__
+│   ├── notebooks
+│   │   ├── 01_payload_collection_normalization.ipynb
+│   │   ├── 01 — Payload Knowledge Base Construction.ipynb
+│   │   ├── 03_dataset_builder.ipynb
+│   │   ├── 05_dataset_statistics.ipynb.ipynb
+│   │   ├── 06_build_embeddings.ipynb
+│   │   ├── 08b_hybrid_feature_engineering.ipynb.ipynb
+│   │   ├── 08-ML training dataset with retrieval features.ipynb
+│   │   ├── 09_train_xgboost.ipynb.ipynb
+│   │   ├── 7-.ipynb
+│   │   ├── 9-build_payload_training_dataset.ipynb
+│   │   ├── data
+│   │   ├── dataset_statistics.csv
+│   │   ├── payload_engine
+│   │   └── Untitled.ipynb
+│   ├── output
+│   │   ├── payload_dataset.csv
+│   │   ├── payload_dataset.jsonl
+│   │   └── payload_dataset.parquet
+│   ├── parser_manager.py
+│   ├── parsers
+│   │   ├── auto_loader.py
+│   │   ├── base_parser.py
+│   │   ├── commix_parser.py
+│   │   ├── dalfox_parser.py
+│   │   ├── ghauri_parser.py
+│   │   ├── hacktricks_parser.py
+│   │   ├── __init__.py
+│   │   ├── markdown_parser.py
+│   │   ├── nosqlmap_parser.py
+│   │   ├── nuclei_parser.py
+│   │   ├── parser_manager.py
+│   │   ├── patt_parser.py
+│   │   ├── payloadbox_parser.py
+│   │   ├── __pycache__
+│   │   ├── registry.py
+│   │   ├── repository_parser.py
+│   │   ├── seclists_parser.py
+│   │   ├── source_parser.py
+│   │   ├── sqlmap_parser.py
+│   │   ├── text_parser.py
+│   │   ├── xml_parser.py
+│   │   ├── xsstrike_parser.py
+│   │   └── yaml_parser.py
+│   ├── payload_engine
+│   │   └── artifacts
+│   ├── payload_library.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-310.pyc
+│   │   ├── __init__.cpython-313.pyc
+│   │   ├── parser_manager.cpython-313.pyc
+│   │   ├── payload_library.cpython-313.pyc
+│   │   ├── recommender.cpython-313.pyc
+│   │   └── verify_payload_bridge.cpython-313.pyc
+│   ├── raw
+│   │   ├── commix
+│   │   ├── dalfox
+│   │   ├── fuzzdb
+│   │   ├── ghauri
+│   │   ├── hacktricks
+│   │   ├── nosqlmap
+│   │   ├── nuclei
+│   │   ├── owasp_wstg
+│   │   ├── payloadbox
+│   │   ├── PayloadsAllTheThings
+│   │   ├── portswigger
+│   │   ├── seclists
+│   │   ├── sqlmap
+│   │   └── xsstrike
+│   ├── recommender.py
+│   ├── test_recommender.py
+│   ├── utils
+│   │   └── __init__.py
+│   └── verify_payload_bridge.py
+├── processed
+│   ├── features
+│   ├── filtered
+│   │   ├── high_value.json
+│   │   └── security_alerts.json
+│   ├── final
+│   │   └── noise_reduced_dataset.json
+│   ├── ml
+│   │   ├── dataset_metadata.json
+│   │   ├── features.json
+│   │   ├── final_features_dataset.csv
+│   │   ├── labeled.json
+│   │   ├── ml_candidates.json
+│   │   ├── payload_training_dataset.csv
+│   │   ├── payload_training_dataset_v2.csv
+│   │   ├── predictions.csv
+│   │   ├── security_feature_metadata.json
+│   │   ├── training_candidates.json
+│   │   ├── verified_predictions.csv
+│   │   ├── X_clean.csv
+│   │   ├── X_final_backup.csv
+│   │   ├── X_final.csv
+│   │   ├── X_test.csv
+│   │   ├── X_train.csv
+│   │   ├── y.csv
+│   │   ├── y_final.csv
+│   │   ├── y_test.csv
+│   │   └── y_train.csv
+│   ├── normalized
+│   │   └── benchmark_labeled.json
+│   └── platform
+│       └── platform_dataset.csv
+├── raw
+│   ├── burp_exports
+│   └── zap_reports
+│       ├── benchmark
+│       ├── bwapp
+│       ├── dvwa
+│       ├── dvwa_scan_001.json
+│       ├── dvwa_sqli_active_scan2.json
+│       ├── dvwa_sqli_active_scan.json
+│       ├── expanded
+│       ├── juice_shop
+│       ├── mutillidae
+│       └── webgoat
+├── raw_dataset_backup.tar.gz
+├── reports
+│   ├── 09_robust_evaluation_report.json
+│   ├── benchmark
+│   │   └── expectedresults.csv
+│   ├── evaluation_curves.png
+│   ├── feature_ablation_results.csv
+│   ├── final_model_metrics.json
+│   ├── loao_feature_importance.csv
+│   ├── loao_results.csv
+│   ├── payload_recommendations.csv
+│   ├── per_app_performance.png
+│   ├── robust_evaluation_metrics.json
+│   ├── scanner_metadata_ablation.csv
+│   ├── security_feature_importance.csv
+│   ├── shap_beeswarm.png
+│   ├── shap_top10.png
+│   └── threshold_analysis.png
+├── requirements.txt
+├── run_scan_benchmark.py
+├── src
+│   ├── auth-dvwa.js
+│   ├── create_labels.py
+│   ├── deduplicate.py
+│   ├── feature_utils.py
+│   ├── filter_alerts.py
+│   ├── filter_high_value.py
+│   ├── fix_application_names.py
+│   ├── merge_zap.py
+│   ├── ml_filter.py
+│   ├── __pycache__
+│   │   ├── feature_utils.cpython-313.pyc
+│   │   └── xss_context.cpython-313.pyc
+│   ├── raw
+│   │   └── zap_reports
+│   ├── run_scan.py
+│   ├── run_scan_with_capture.py
+│   ├── setup_dvwa_auth.py
+│   ├── verifiers
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   ├── verify_sql.py
+│   │   ├── verify_xss.py
+│   │   └── verify_xss.py.bak
+│   └── xss_context.py
+├── structure.txt
+├── test_builder.py
+├── test_category.py
+├── test_classifier.py
+├── test_commix.py
+├── test_dalfox.py
+├── test_dbms.py
+├── test_exporter.py
+├── test_ghauri.py
+├── test_hacktricks.py
+├── test_manager.py
+├── test_markdown.py
+├── test_nosqlmap.py
+├── test_nuclei.py
+├── test_pipeline.py
+├── test.py
+├── tests
+├── test_seclists.py
+├── test_sqlmap_parser.py
+├── test_xsstrike.py
+├── test_zap.py
+├── tools
+│   └── SecLists
+│       ├── Ai
+│       ├── CONTRIBUTING.md
+│       ├── CONTRIBUTORS.md
+│       ├── Discovery
+│       ├── funding.json
+│       ├── Fuzzing
+│       ├── LICENSE
+│       ├── Miscellaneous
+│       ├── Passwords
+│       ├── Pattern-Matching
+│       ├── Payloads
+│       ├── README.md
+│       ├── Usernames
+│       └── Web-Shells
+├── ui
+│   ├── app.py
+│   ├── assets
+│   ├── components
+│   │   ├── alert_details.py
+│   │   ├── dashboard.py
+│   │   ├── data_loader.py
+│   │   ├── explainability.py
+│   │   ├── payload_engine.py
+│   │   ├── __pycache__
+│   │   ├── scan_results.py
+│   │   └── sidebar.py
+│   ├── data
+│   ├── pages
+│   │   ├── alert_details.py
+│   │   ├── dashboard.py
+│   │   ├── explainability.py
+│   │   ├── framework_pipeline.py
+│   │   ├── payload_engine.py
+│   │   ├── payload_knowledge.py
+│   │   ├── __pycache__
+│   │   ├── reports.py
+│   │   ├── scan_results.py
+│   │   ├── settings.py
+│   │   └── verification.py
+│   ├── styles
+│   │   ├── style.css
+│   │   └── theme.css
+│   └── utils
+│       ├── data_loader.py
+│       └── __pycache__
+├── Untitled Folder
+├── venv
+│   ├── bin
+│   │   ├── activate
+│   │   ├── activate.csh
+│   │   ├── activate.fish
+│   │   ├── Activate.ps1
+│   │   ├── debugpy
+│   │   ├── debugpy-adapter
+│   │   ├── f2py
+│   │   ├── fonttools
+│   │   ├── httpx
+│   │   ├── idna
+│   │   ├── ipython
+│   │   ├── ipython3
+│   │   ├── jlpm
+│   │   ├── jsonpointer
+│   │   ├── jsonschema
+│   │   ├── jupyter
+│   │   ├── jupyter-console
+│   │   ├── jupyter-dejavu
+│   │   ├── jupyter-events
+│   │   ├── jupyter-execute
+│   │   ├── jupyter-kernel
+│   │   ├── jupyter-kernelspec
+│   │   ├── jupyter-lab
+│   │   ├── jupyter-labextension
+│   │   ├── jupyter-labhub
+│   │   ├── jupyter-migrate
+│   │   ├── jupyter-nbconvert
+│   │   ├── jupyter-notebook
+│   │   ├── jupyter-run
+│   │   ├── jupyter-server
+│   │   ├── jupyter-troubleshoot
+│   │   ├── jupyter-trust
+│   │   ├── normalizer
+│   │   ├── numba
+│   │   ├── numpy-config
+│   │   ├── pip
+│   │   ├── pip3
+│   │   ├── pip3.13
+│   │   ├── pybabel
+│   │   ├── pyftmerge
+│   │   ├── pyftsubset
+│   │   ├── pygmentize
+│   │   ├── pyjson5
+│   │   ├── py.test
+│   │   ├── pytest
+│   │   ├── python -> python3
+│   │   ├── python3 -> /home/rafeh/anaconda3/bin/python3
+│   │   ├── python3.13 -> python3
+│   │   ├── send2trash
+│   │   ├── tqdm
+│   │   ├── ttx
+│   │   └── wsdump
+│   ├── etc
+│   │   └── jupyter
+│   ├── include
+│   │   └── python3.13
+│   ├── lib
+│   │   └── python3.13
+│   ├── lib64 -> lib
+│   ├── pyvenv.cfg
+│   └── share
+│       ├── applications
+│       ├── icons
+│       ├── jupyter
+│       └── man
+└── zap_configs
+    ├── dvwa_deep.yaml
+    ├── dvwa_full.yaml
+    └── dvwa_low.yaml
+
+191 directories, 297 files

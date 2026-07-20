@@ -1,10 +1,26 @@
-from pathlib import Path
-import pandas as pd
+"""
+HackTricks Parser
+"""
+
+from .markdown_parser import MarkdownParser
+from .registry import register_parser
 
 
-class Parser:
+@register_parser
+class HackTricksParser(MarkdownParser):
 
-    def parse(self, root: Path):
+    SOURCE = "hacktricks"
 
-        return pd.DataFrame()
+    def discover_files(self):
 
+        files = list(self.root_directory.rglob("*.md"))
+
+        files = [
+            f for f in files
+            if ".git" not in str(f)
+            and ".github" not in str(f)
+        ]
+
+        print(f"[HackTricks] Found {len(files)} markdown files")
+
+        return files

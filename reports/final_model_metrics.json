@@ -1,0 +1,8 @@
+{
+    "True Negative": 2119,
+    "False Positive": 779,
+    "False Negative": 269,
+    "True Positive": 2702,
+    "False Positive Rate": 0.26880607315389926,
+    "False Negative Rate": 0.09054190508246382
+}

@@ -1,10 +1,26 @@
+"""
+Ghauri Parser
+"""
+
 from pathlib import Path
-import pandas as pd
+
+from .sqlmap_parser import SQLMapParser
+from .registry import register_parser
 
 
-class Parser:
+@register_parser
+class GhauriParser(SQLMapParser):
 
-    def parse(self, root: Path):
+    SOURCE = "ghauri"
 
-        return pd.DataFrame()
+    def discover_files(self):
 
+        files = list(
+            self.root_directory.rglob("*.xml")
+        )
+
+        print(
+            f"[Ghauri] Found {len(files)} XML files"
+        )
+
+        return sorted(files)

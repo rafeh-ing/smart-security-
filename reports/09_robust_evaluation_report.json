@@ -1,0 +1,47 @@
+{
+    "notebook": "09_Robust_Model_Evaluation",
+    "split_type": "app-level-holdout",
+    "holdout_app": "juiceshop",
+    "best_threshold": 0.25,
+    "baseline_ZAP": {
+        "True Positive": 1402,
+        "False Positive": 1373,
+        "True Negative": 0,
+        "False Negative": 0,
+        "FPR": 1.0,
+        "FNR": 0.0,
+        "Precision": 0.5052252252252252,
+        "Recall": 1.0,
+        "F1": 0.6712951879339238
+    },
+    "model_t050": {
+        "True Positive": 1401,
+        "False Positive": 0,
+        "True Negative": 1373,
+        "False Negative": 1,
+        "FPR": 0.0,
+        "FNR": 0.0007132667617689016,
+        "Precision": 1.0,
+        "Recall": 0.9992867332382311,
+        "F1": 0.9996432393863718
+    },
+    "model_final": {
+        "threshold": 0.25,
+        "True Positive": 1401,
+        "False Positive": 0,
+        "True Negative": 1373,
+        "False Negative": 1,
+        "FPR": 0.0,
+        "FNR": 0.0007132667617689016,
+        "Precision": 1.0,
+        "Recall": 0.9992867332382311,
+        "F1": 0.9996432393863718,
+        "FPR_reduction_vs_ZAP": 1.0,
+        "split_type": "app-level-holdout",
+        "holdout_app": "juiceshop"
+    },
+    "spec_compliance": {
+        "F1_gt_080": true,
+        "FPR_reduction_gte_30pct": true
+    }
+}

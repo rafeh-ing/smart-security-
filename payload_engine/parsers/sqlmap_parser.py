@@ -1,160 +1,92 @@
 """
-SQLMap Payload Parser
-
-Extract payload knowledge from SQLMap XML files.
+SQLMap Parser
 """
 
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
-from .xml_parser import XMLParser
+from .base_parser import BaseParser
 from .registry import register_parser
 
 
 @register_parser
-class SQLMapParser(XMLParser):
+class SQLMapParser(BaseParser):
 
     SOURCE = "sqlmap"
-    CATEGORY = "SQL Injection"
 
-    SUPPORTED_EXTENSIONS = (
-        ".xml",
-    )
+    # ---------------------------------------------------------
 
+    def discover_files(self):
+
+        return sorted(
+            self.root_directory.rglob("*.xml")
+        )
+
+    # ---------------------------------------------------------
 
     def parse(self):
 
-        files = self.scan_files()
+        files = self.discover_files()
 
         print(
-            f"[SQLMap] Found {len(files)} XML files"
+            f"[{self.SOURCE}] Found {len(files)} XML files"
         )
 
-        for xml_file in files:
+        for file in files:
+            self.parse_file(file)
 
-            root = self.get_root(xml_file)
+    # ---------------------------------------------------------
 
-            if root is None:
+    def parse_file(self, file: Path):
+
+        try:
+
+            tree = ET.parse(file)
+
+            root = tree.getroot()
+
+        except Exception:
+
+            return
+
+        for test in root.iter():
+
+            title = test.findtext("title")
+
+            vector = test.findtext("vector")
+
+            clause = test.findtext("clause")
+
+            where = test.findtext("where")
+
+            risk = test.findtext("risk")
+
+            level = test.findtext("level")
+
+            payload = vector
+
+            if not payload:
                 continue
 
-            self.parse_tests(
-                root,
-                xml_file
+            payload = self.normalize_text(payload)
+
+            self.create_record(
+
+                payload=payload,
+
+                source=self.SOURCE,
+
+                source_file=str(file),
+
+                title=title,
+
+                vector=vector,
+
+                clause=clause,
+
+                where=where,
+
+                risk=risk,
+
+                level=level,
             )
-
-
-    # ------------------------------------------------
-
-
-    def parse_tests(self, root, xml_file):
-
-        tests = root.findall("test")
-
-        for test in tests:
-
-            title = self.text(
-                test.find("title")
-            )
-
-            risk = self.text(
-                test.find("risk")
-            )
-
-            level = self.text(
-                test.find("level")
-            )
-
-            vector = self.text(
-                test.find("vector")
-            )
-
-            clause = self.text(
-                test.find("clause")
-            )
-
-            where = self.text(
-                test.find("where")
-            )
-
-
-            dbms = self.extract_dbms(test)
-
-
-            payloads = test.findall(
-                ".//payload"
-            )
-
-
-            for payload_node in payloads:
-
-                payload = self.text(
-                    payload_node
-                )
-
-
-                if not payload:
-                    continue
-
-
-                self.create_record(
-
-                    payload=payload,
-
-                    source=self.SOURCE,
-
-                    repository="SQLMap",
-
-                    source_file=str(
-                        xml_file.name
-                    ),
-
-                    category=self.CATEGORY,
-
-                    subcategory=title,
-
-                    technique=title,
-
-                    dbms=dbms,
-
-                    title=title,
-
-                    risk=risk,
-
-                    level=level,
-
-                    vector=vector,
-
-                    clause=clause,
-
-                    where=where,
-
-                    tags=[
-                        "sqlmap",
-                        "sql-injection"
-                    ]
-
-                )
-
-
-    # ------------------------------------------------
-
-
-    def extract_dbms(self, test):
-
-        dbms = test.find(
-            ".//dbms"
-        )
-
-        if dbms is None:
-            return "generic"
-
-
-        value = self.text(
-            dbms
-        )
-
-
-        if not value:
-            return "generic"
-
-
-        return value.lower()

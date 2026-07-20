@@ -1,0 +1,94 @@
+:root {
+    --primary: #00d4ff;
+    --secondary: #6c63ff;
+    --background: #0e1117;
+    --card-bg: #1c1f26;
+    --text: #f0f2f6;
+    --border: #2d313a;
+    --success: #00c853;
+    --danger: #ff1744;
+    --warning: #ffab00;
+    --info: #2979ff;
+}
+
+.stApp { background-color: var(--background); color: var(--text); }
+
+/* Metric cards */
+[data-testid="stMetric"] {
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+[data-testid="stMetric"] label { color: #aaa !important; }
+[data-testid="stMetric"] .stMetricValue { font-size: 2.2rem !important; font-weight: 700; }
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+.badge-high { background: var(--danger); color: #fff; }
+.badge-medium { background: var(--warning); color: #000; }
+.badge-low { background: var(--success); color: #000; }
+.badge-tp { background: var(--success); color: #000; }
+.badge-fp { background: #555; color: #fff; }
+.badge-verified { background: var(--success); color: #000; }
+.badge-false-positive { background: var(--danger); color: #fff; }
+.badge-manual { background: var(--warning); color: #000; }
+.badge-potential { background: var(--info); color: #fff; }
+
+.card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    margin-bottom: 1rem;
+}
+
+hr { border-color: var(--border); }
+
+.dataframe { background: var(--card-bg) !important; border-radius: 8px; border: 1px solid var(--border); }
+
+.streamlit-expanderHeader {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.stTabs [data-baseweb="tab-list"] { gap: 8px; }
+.stTabs [data-baseweb="tab"] {
+    background: var(--card-bg);
+    border-radius: 8px 8px 0 0;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+}
+
+/* Status indicator */
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.status-on { background: #00c853; }
+.status-off { background: #ff1744; }
+.status-unknown { background: #ffab00; }
+
+/* Pipeline step */
+.pipeline-step {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: var(--card-bg);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+    margin-bottom: 0.5rem;
+}
