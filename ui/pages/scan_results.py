@@ -1,84 +1,254 @@
 import streamlit as st
-import pandas as pd
-from pathlib import Path
-from utils.data_loader import load_dataset
 
-st.set_page_config(page_title="Scan Results", page_icon="📋", layout="wide")
+from components.header import render as header
+from components.alert_table import render as alert_table
 
-def load_css():
-    with open(Path(__file__).resolve().parent.parent / "styles" / "theme.css") as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
-load_css()
+from utils.data_loader import RunData
 
-df = load_dataset()
+st.set_page_config(
+    page_title="Alert Investigation",
+    layout="wide",
+)
 
-st.title("📋 Scan Results")
+header(
+    "ALERT INVESTIGATION",
+    "Inspect alerts, machine learning decisions and verification results",
+)
 
-# ========================================
+# --------------------------------------------------------
+# Load Data
+# --------------------------------------------------------
+
+if not RunData.exists():
+
+    st.error("No analysis available.")
+
+    st.stop()
+
+analysis = RunData.analysis()
+verification = RunData.verification()
+
+df = verification if not verification.empty else analysis
+
+if df.empty:
+
+    st.warning("No alerts found.")
+
+    st.stop()
+
+# --------------------------------------------------------
 # Filters
-# ========================================
-col1, col2, col3 = st.columns(3)
-risk_filter = col1.multiselect("Risk Score", sorted(df["risk_score"].dropna().unique()), default=sorted(df["risk_score"].dropna().unique()))
-category_filter = col2.multiselect("Category", sorted(df["category"].dropna().unique()), default=sorted(df["category"].dropna().unique()))
-verdict_filter = col3.multiselect("Final Verdict", sorted(df["final_verdict"].dropna().unique()), default=sorted(df["final_verdict"].dropna().unique()))
+# --------------------------------------------------------
 
-filtered = df[df["risk_score"].isin(risk_filter)]
-filtered = filtered[filtered["category"].isin(category_filter)]
-filtered = filtered[filtered["final_verdict"].isin(verdict_filter)]
+st.subheader("Filters")
 
-search = st.text_input("🔍 Search alert", "")
-if search:
-    filtered = filtered[filtered["alert"].str.contains(search, case=False, na=False)]
+c1, c2, c3, c4 = st.columns(4)
 
-st.success(f"Showing {len(filtered)} alerts")
+risk = c1.multiselect(
+    "Risk",
+    sorted(df["risk"].dropna().unique())
+    if "risk" in df.columns else [],
+)
 
-# ========================================
-# Pagination
-# ========================================
-page_size = st.selectbox("Rows per page", [10, 25, 50, 100], index=1)
-total_pages = (len(filtered) - 1) // page_size + 1 if len(filtered) > 0 else 1
-page = st.number_input("Page", min_value=1, max_value=total_pages, value=1) if total_pages > 0 else 1
-start = (page - 1) * page_size
-end = start + page_size
-page_data = filtered.iloc[start:end]
+category = c2.multiselect(
+    "Category",
+    sorted(df["category"].dropna().unique())
+    if "category" in df.columns else [],
+)
 
-# ========================================
-# Render Table with Clickable Rows
-# ========================================
-# We'll create a custom HTML table with buttons.
-# In Streamlit, we can use st.button for each row, but it's easier to use a selectbox for quick navigation.
-# To implement true clickable rows, we use st.form with a hidden button per row, but that's messy.
-# Alternative: use st.dataframe with a column of buttons using st.column_config.
-# However, st.column_config doesn't support buttons yet.
-# I'll use a "View" button in a separate column using st.button and st.query_params.
+verdict = c3.multiselect(
+    "Verdict",
+    sorted(df["final_verdict"].dropna().unique())
+    if "final_verdict" in df.columns else [],
+)
 
-cols = ["alert", "category", "risk", "prediction", "final_verdict", "url", "method"]
-# We'll add a column for action
-display_data = page_data[cols].copy()
-display_data["action"] = ""
+prediction = c4.multiselect(
+    "Prediction",
+    sorted(df["prediction"].dropna().unique())
+    if "prediction" in df.columns else [],
+)
 
-# We'll rebuild the display using columns
-for idx, row in display_data.iterrows():
-    cols_row = st.columns([3,1.5,1.5,1,1.5,2,1,1])
-    cols_row[0].write(row["alert"])
-    cols_row[1].write(row["category"])
-    # risk badge
-    risk_badge = f"<span class='badge badge-{row['risk'].lower()}'>{row['risk']}</span>"
-    cols_row[2].markdown(risk_badge, unsafe_allow_html=True)
-    # prediction badge
-    pred_badge = f"<span class='badge badge-{'tp' if row['prediction']==1 else 'fp'}'>{'TP' if row['prediction']==1 else 'FP'}</span>"
-    cols_row[3].markdown(pred_badge, unsafe_allow_html=True)
-    # verdict badge
-    verdict_badge = f"<span class='badge badge-{row['final_verdict'].replace(' ','-').lower()}'>{row['final_verdict']}</span>"
-    cols_row[4].markdown(verdict_badge, unsafe_allow_html=True)
-    cols_row[5].write(row["url"][:30]+"...")
-    cols_row[6].write(row["method"])
-    if cols_row[7].button("View", key=f"view_{idx}"):
-        st.query_params["alert_idx"] = idx
-        st.switch_page("pages/alert_details.py")
+filtered = df.copy()
+
+if risk:
+    filtered = filtered[
+        filtered["risk"].isin(risk)
+    ]
+
+if category:
+    filtered = filtered[
+        filtered["category"].isin(category)
+    ]
+
+if verdict and "final_verdict" in filtered.columns:
+    filtered = filtered[
+        filtered["final_verdict"].isin(verdict)
+    ]
+
+if prediction and "prediction" in filtered.columns:
+    filtered = filtered[
+        filtered["prediction"].isin(prediction)
+    ]
 
 st.divider()
 
-# Export
-csv = filtered.to_csv(index=False).encode("utf-8")
-st.download_button("⬇ Download Filtered CSV", data=csv, file_name="scan_results.csv", mime="text/csv")
+# --------------------------------------------------------
+# Alert Table
+# --------------------------------------------------------
+
+st.subheader(f"Matching Alerts ({len(filtered)})")
+
+visible_columns = [
+
+    c for c in [
+
+        "alert",
+        "category",
+        "risk",
+        "prediction",
+        "probability",
+        "final_verdict",
+
+    ]
+
+    if c in filtered.columns
+
+]
+
+alert_table(
+    filtered[visible_columns]
+)
+
+st.divider()
+
+# --------------------------------------------------------
+# Alert Selection
+# --------------------------------------------------------
+
+selected = st.selectbox(
+    "Select Alert",
+    filtered.index,
+    format_func=lambda i:
+        filtered.loc[i].get(
+            "alert",
+            f"Alert {i}",
+        ),
+)
+
+row = filtered.loc[selected]
+
+# --------------------------------------------------------
+# Overview
+# --------------------------------------------------------
+
+left, right = st.columns(2)
+
+with left:
+
+    st.subheader("Alert")
+
+    st.write("**Alert**")
+    st.write(row.get("alert", "-"))
+
+    st.write("**Category**")
+    st.write(row.get("category", "-"))
+
+    st.write("**Risk**")
+    st.write(row.get("risk", "-"))
+
+    st.write("**URL**")
+    st.code(row.get("url", "-"))
+
+    st.write("**Method**")
+    st.write(row.get("method", "-"))
+
+    st.write("**Parameter**")
+    st.write(row.get("param", "-"))
+
+with right:
+
+    st.subheader("Machine Learning")
+
+    st.metric(
+        "Prediction",
+        "Real Vulnerability"
+        if row.get("prediction", 0) == 1
+        else "False Positive",
+    )
+
+    if "probability" in row:
+
+        st.metric(
+            "Confidence",
+            f"{float(row['probability']):.2%}",
+        )
+
+    if "needs_verification" in row:
+
+        st.metric(
+            "Verification",
+            "Required"
+            if row["needs_verification"]
+            else "Not Required",
+        )
+
+    if "final_verdict" in row:
+
+        st.metric(
+            "Final Verdict",
+            row["final_verdict"],
+        )
+
+st.divider()
+
+# --------------------------------------------------------
+# Evidence
+# --------------------------------------------------------
+
+st.subheader("Evidence")
+
+st.code(
+    str(
+        row.get(
+            "evidence",
+            "No evidence available.",
+        )
+    ),
+    language="text",
+)
+
+# --------------------------------------------------------
+# Payloads
+# --------------------------------------------------------
+
+st.subheader("Recommended Payloads")
+
+payloads = row.get("payloads", [])
+
+if isinstance(payloads, list) and payloads:
+
+    for payload in payloads:
+
+        with st.container(border=True):
+
+            st.code(payload)
+
+else:
+
+    st.info(
+        "No payload recommendations available."
+    )
+
+st.divider()
+
+# --------------------------------------------------------
+# Raw Alert
+# --------------------------------------------------------
+
+with st.expander(
+    "Technical Details"
+):
+
+    st.json(
+        row.to_dict()
+    )

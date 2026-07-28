@@ -1,76 +1,175 @@
 import streamlit as st
-import pandas as pd
-from pathlib import Path
+
+from components.header import render as header
+from components.metric_card import render as metric
+from components.pipeline import render as pipeline
+from components.payload_card import render as payload_card
+
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT / "payload_engine"))
 
-import requests
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-st.set_page_config(layout="wide")
+from payload_engine.services.payload_service import PayloadService
 
-st.title("🧪 Payload Recommendation Engine")
+st.set_page_config(
 
-DATA = ROOT / "processed" / "platform" / "platform_dataset.csv"
+    page_title="Payload Intelligence",
 
-df = pd.read_csv(DATA)
+    layout="wide",
 
-required = ["category", "param_location", "method"]
-
-missing = [c for c in required if c not in df.columns]
-
-if missing:
-    st.error(f"Missing columns: {missing}")
-    st.stop()
-
-index = st.selectbox(
-    "Select an Alert",
-    df.index,
-    format_func=lambda i: f"{df.loc[i,'alert']} ({df.loc[i,'category']})"
 )
 
-alert = df.loc[index]
 
-st.subheader("Alert Context")
+header(
 
-col1, col2, col3 = st.columns(3)
+    "PAYLOAD INTELLIGENCE",
 
-col1.metric("Category", alert["category"])
-col2.metric("Method", alert["method"])
-col3.metric("Parameter Location", alert["param_location"])
+    "AI-Assisted Semantic Payload Recommendation",
+
+)
+
+# ---------------------------------------------------------
+# Search
+# ---------------------------------------------------------
+
+st.subheader("Search")
+
+query = st.text_input(
+
+    "Security Query",
+
+    placeholder="SQL Injection on id parameter",
+
+)
+
+top_k = st.slider(
+
+    "Top-k",
+
+    1,
+
+    10,
+
+    5,
+
+)
+
+search = st.button(
+
+    "Recommend Payloads",
+
+    width="stretch",
+
+)
 
 st.divider()
 
-if st.button("Generate AI Recommendations"):
+# ---------------------------------------------------------
+# System
+# ---------------------------------------------------------
 
-    query = " ".join([
-        str(alert.get("category", "")),
-        str(alert.get("alert", "")),
-        str(alert.get("method", "")),
-        str(alert.get("param_location", "")),
-    ])
+left, right = st.columns([1, 1])
 
-    try:
+with left:
 
-        response = requests.post(
-            "http://127.0.0.1:8000/recommend",
-            json={
-                "query": query,
-                "top_k": 5
-            },
-            timeout=30
+    st.subheader("AI Retrieval Engine")
+
+    metric("Embedding Model", "SentenceTransformer")
+
+    metric("Vector Database", "FAISS")
+
+    metric("Retrieval", "Semantic Similarity")
+
+    metric("Recommendation", "Top-k Ranking")
+
+with right:
+
+    st.subheader("Retrieval Pipeline")
+
+    pipeline()
+
+st.divider()
+
+# ---------------------------------------------------------
+# Search
+# ---------------------------------------------------------
+
+if search:
+
+    if not query.strip():
+
+        st.warning("Please enter a query.")
+
+        st.stop()
+
+    with st.spinner("Searching payload knowledge base..."):
+
+        results = PayloadService.recommend(
+
+            query,
+
+            top_k,
+
         )
 
-        recommendations = response.json()
+    st.subheader(
 
-        st.success(f"{len(recommendations)} payload(s) recommended")
+        f"Results ({len(results)})"
 
-        st.dataframe(
-            pd.DataFrame(recommendations),
-            width="stretch"
+    )
+
+    if not results:
+
+        st.info(
+
+            "No payloads found."
+
         )
 
-    except Exception as e:
+    for item in results:
 
-        st.error(f"API Error: {e}")
+        payload_card(
+
+            payload=item.get("payload", ""),
+
+            similarity=item.get("score"),
+
+            category=item.get("category"),
+
+            source=item.get("source"),
+
+        )
+
+    st.divider()
+
+    st.subheader("System Information")
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    with c1:
+        st.metric(
+            "Embedding Model",
+            "all-MiniLM-L6-v2",
+        )
+
+    with c2:
+        st.metric(
+            "Vector Index",
+            "FAISS",
+        )
+
+    with c3:
+        st.metric(
+            "Top-k",
+            top_k,
+        )
+
+    with c4:
+        st.metric(
+            "Returned",
+            len(results),
+        )

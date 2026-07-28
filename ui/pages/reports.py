@@ -1,63 +1,258 @@
-import streamlit as st
+import json
+
 import pandas as pd
-from pathlib import Path
-from utils.data_loader import load_dataset
+import streamlit as st
 
-st.set_page_config(page_title="Reports", page_icon="📑", layout="wide")
+from utils.data_loader import RunData
 
-def load_css():
-    with open(Path(__file__).resolve().parent.parent / "styles" / "theme.css") as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
-load_css()
+st.set_page_config(
+    page_title="Reports",
+    page_icon="📑",
+    layout="wide",
+)
 
-df = load_dataset()
+# ==========================================================
+# Load Data
+# ==========================================================
+
+analysis = RunData.analysis()
+verification = RunData.verification()
+report = RunData.report()
+meta = RunData.metadata()
+
+# Prefer verification results if available
+df = verification if not verification.empty else analysis
 
 st.title("📑 Report Center")
 
-# ========================================
-# Dataset Report
-# ========================================
-with st.expander("📊 Dataset Report", expanded=True):
-    st.markdown("### Summary")
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric("Total Alerts", len(df))
-    col2.metric("Features", len(df.columns))
-    col3.metric("Categories", df["category"].nunique())
-    col4.metric("Verification Rate", f"{(df['final_verdict']=='Verified').mean():.1%}")
-    st.dataframe(df.describe(include="all"), width="stretch")
-    csv = df.to_csv(index=False).encode("utf-8")
-    col1, col2 = st.columns(2)
-    col1.download_button("⬇ Download CSV", data=csv, file_name="dataset_report.csv", mime="text/csv")
-    col2.download_button("⬇ Download JSON", data=df.to_json(indent=2).encode("utf-8"), file_name="dataset_report.json", mime="application/json")
+if df.empty:
+    st.warning("No analysis results available.")
+    st.stop()
 
-# ========================================
+# ==========================================================
+# Helper Functions
+# ==========================================================
+
+
+def has(column: str) -> bool:
+    return column in df.columns
+
+
+def csv_download(dataframe: pd.DataFrame):
+    return dataframe.to_csv(index=False).encode("utf-8")
+
+
+def json_download(dataframe: pd.DataFrame):
+    return dataframe.to_json(
+        orient="records",
+        indent=2,
+    ).encode("utf-8")
+
+
+# ==========================================================
+# Dataset Summary
+# ==========================================================
+
+with st.expander("📊 Dataset Summary", expanded=True):
+
+    total_alerts = len(df)
+
+    total_features = len(df.columns)
+
+    categories = (
+        df["category"].nunique()
+        if has("category")
+        else 0
+    )
+
+    verified_rate = "-"
+
+    if has("final_verdict"):
+
+        verified_rate = (
+            df["final_verdict"]
+            .eq("Verified")
+            .mean()
+        )
+
+        verified_rate = f"{verified_rate:.1%}"
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric(
+        "Alerts",
+        total_alerts,
+    )
+
+    c2.metric(
+        "Columns",
+        total_features,
+    )
+
+    c3.metric(
+        "Categories",
+        categories,
+    )
+
+    c4.metric(
+        "Verification Rate",
+        verified_rate,
+    )
+
+    st.divider()
+
+    st.subheader("Dataset Statistics")
+
+    st.dataframe(
+        df.describe(include="all"),
+        width="stretch",
+    )
+
+    st.divider()
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+
+        st.download_button(
+            "⬇ Download CSV",
+            data=csv_download(df),
+            file_name="analysis_report.csv",
+            mime="text/csv",
+            width="stretch",
+        )
+
+    with c2:
+
+        st.download_button(
+            "⬇ Download JSON",
+            data=json_download(df),
+            file_name="analysis_report.json",
+            mime="application/json",
+            width="stretch",
+        )
+
+# ==========================================================
 # Prediction Report
-# ========================================
+# ==========================================================
+
 with st.expander("🤖 Prediction Report"):
-    tp = (df["prediction"] == 1).sum()
-    fp = len(df) - tp
-    st.metric("True Positives", tp)
-    st.metric("False Positives", fp)
-    st.metric("Accuracy", f"{tp/len(df):.2%}")
-    # If ground truth available, compute precision/recall
-    st.caption("(Ground truth used for evaluation)")
-    pred_csv = df[["alert", "prediction", "proba_tp"]].to_csv(index=False).encode("utf-8")
-    st.download_button("⬇ Download Prediction Report (CSV)", data=pred_csv, file_name="prediction_report.csv", mime="text/csv")
 
-# ========================================
+    if has("prediction"):
+
+        positives = int((df["prediction"] == 1).sum())
+
+        negatives = int((df["prediction"] == 0).sum())
+
+        probability = "-"
+
+        if has("probability"):
+
+            probability = f"{df['probability'].mean():.2%}"
+
+        c1, c2, c3 = st.columns(3)
+
+        c1.metric(
+            "Predicted Vulnerabilities",
+            positives,
+        )
+
+        c2.metric(
+            "Predicted False Positives",
+            negatives,
+        )
+
+        c3.metric(
+            "Average Probability",
+            probability,
+        )
+
+        export_columns = [
+            c
+            for c in [
+                "alert",
+                "prediction",
+                "probability",
+                "risk",
+                "category",
+            ]
+            if has(c)
+        ]
+
+        st.download_button(
+            "⬇ Download Prediction Report",
+            data=csv_download(df[export_columns]),
+            file_name="prediction_report.csv",
+            mime="text/csv",
+            width="stretch",
+        )
+
+    else:
+
+        st.info("Prediction results are not available.")
+
+# ==========================================================
 # Verification Report
-# ========================================
-with st.expander("✅ Verification Report"):
-    verdict_counts = df["final_verdict"].value_counts()
-    st.bar_chart(verdict_counts)
-    ver_csv = df[["alert", "final_verdict", "verification_result", "payload_used"]].to_csv(index=False).encode("utf-8")
-    st.download_button("⬇ Download Verification Report (CSV)", data=ver_csv, file_name="verification_report.csv", mime="text/csv")
+# ==========================================================
 
-# ========================================
-# Executive Summary (PDF)
-# ========================================
-with st.expander("📄 Executive Summary"):
-    st.info("Generate a professional PDF summary of the entire analysis.")
-    # In a real implementation, use fpdf or reportlab
-    st.warning("PDF generation requires additional libraries. For demo, we provide CSV.")
-    st.download_button("⬇ Download Executive Summary (CSV)", data=df.to_csv(index=False).encode("utf-8"), file_name="executive_summary.csv", mime="text/csv")
+with st.expander("✅ Verification Report"):
+
+    if has("final_verdict"):
+
+        verdicts = df["final_verdict"].value_counts()
+
+        st.bar_chart(
+            verdicts,
+            width="stretch",
+        )
+
+        st.dataframe(
+            verdicts.rename_axis("Verdict")
+            .reset_index(name="Count"),
+            width="stretch",
+        )
+
+        export_columns = [
+            c
+            for c in [
+                "alert",
+                "risk",
+                "category",
+                "prediction",
+                "probability",
+                "final_verdict",
+                "url",
+                "parameter",
+            ]
+            if has(c)
+        ]
+
+        st.download_button(
+            "⬇ Download Verification Report",
+            data=csv_download(df[export_columns]),
+            file_name="verification_report.csv",
+            mime="text/csv",
+            width="stretch",
+        )
+
+    else:
+
+        st.info(
+            "No verification results are available."
+        )
+
+# ==========================================================
+# Run Metadata
+# ==========================================================
+
+with st.expander("ℹ Analysis Run"):
+
+    st.json(meta)
+
+# ==========================================================
+# Raw Report
+# ==========================================================
+
+with st.expander("📄 Raw Report"):
+
+    st.json(report)

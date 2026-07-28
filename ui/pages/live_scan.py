@@ -1,100 +1,184 @@
-import streamlit as st
 import requests
-import time
+import streamlit as st
 
-st.set_page_config(
-    page_title="Live Scan",
-    page_icon="🛰️",
-    layout="wide"
-)
+from components.header import render as header
+from components.sidebar import render as sidebar
+
 
 API = "http://127.0.0.1:8000"
 
-st.title("🛰️ Live Security Scan")
-st.caption("Run an OWASP ZAP scan directly from the Smart Security Platform")
 
-st.divider()
+st.set_page_config(
+    page_title="Scanner",
+    layout="wide",
+)
+
+sidebar()
+
+header(
+    "Scanner",
+    "Execute an OWASP ZAP live scan",
+)
+
+# ======================================================
+# Configuration
+# ======================================================
+
+st.subheader("Target Configuration")
 
 project = st.text_input(
     "Project Name",
-    placeholder="dvwa"
+    placeholder="benchmark_live",
 )
 
-url = st.text_input(
+target = st.text_input(
     "Target URL",
-    placeholder="http://localhost:8081"
+    placeholder="http://localhost:3000",
 )
 
-col1, col2 = st.columns(2)
-
-spider = col1.checkbox(
-    "Spider Scan",
-    value=True
-)
-
-capture = col2.checkbox(
-    "Capture Request / Response",
-    value=True
+profile = st.selectbox(
+    "Scan Profile",
+    [
+        "Standard",
+    ],
 )
 
 st.divider()
 
+# ======================================================
+# Expected Outputs
+# ======================================================
+
+st.subheader("Generated Outputs")
+
+col1, col2 = st.columns(2)
+
+with col1:
+
+    st.write("scan.json")
+
+    st.write("analysis.json")
+
+with col2:
+
+    st.write("verification.json")
+
+    st.write("report.json")
+
+st.divider()
+
+# ======================================================
+# Execute
+# ======================================================
+
 if st.button(
-    "🚀 Start Scan",
-    use_container_width=True
+    "START SCAN",
+    width="stretch",
 ):
 
-    if project == "" or url == "":
-        st.error("Project name and target URL are required.")
+    if not project.strip():
+
+        st.error("Project name is required.")
+
+        st.stop()
+
+    if not target.strip():
+
+        st.error("Target URL is required.")
+
+        st.stop()
+
+    if not target.startswith(
+        (
+            "http://",
+            "https://",
+        )
+    ):
+
+        st.error("Invalid URL.")
+
         st.stop()
 
     progress = st.progress(0)
 
     status = st.empty()
 
-    status.info("Starting scan...")
+    status.write("Initializing scanner...")
 
     progress.progress(10)
 
-    time.sleep(0.5)
+    try:
 
-    status.info("Running OWASP ZAP Spider...")
+        status.write("Submitting scan request...")
 
-    progress.progress(30)
-    st.write("Project:", project)
-    st.write("Target:", url)
-    response = requests.post(
-    f"{API}/scan/live",
-    json={
-        "project_name": project,
-        "target_url": url
-    },
-    timeout=None
-)
+        progress.progress(30)
 
-st.write("Project:", project)
-st.write("Target URL:", url)
-st.write("HTTP Status:", response.status_code)
+        response = requests.post(
 
-if response.status_code != 200:
-    st.error("The API returned an error.")
-    st.code(response.text)
-    st.stop()
+            f"{API}/scan/live",
 
-progress.progress(90)
+            json={
 
-status.success("Scan completed successfully.")
+                "project_name": project,
 
-progress.progress(100)
+                "target_url": target,
 
-result = response.json()
+            },
 
-st.success("Analysis Finished")
+            timeout=None,
 
-st.json(result)
+        )
 
-st.balloons()
+        progress.progress(80)
 
-time.sleep(2)
+        response.raise_for_status()
 
-st.switch_page("pages/scan_results.py")
+        result = response.json()
+
+        progress.progress(100)
+
+        status.write("Completed.")
+
+        st.success("Scan completed successfully.")
+
+        st.divider()
+
+        st.subheader("Run Summary")
+
+        c1, c2 = st.columns(2)
+
+        c1.metric(
+
+            "Run",
+
+            result["run"],
+
+        )
+
+        c2.metric(
+
+            "Alerts",
+
+            result["alerts"],
+
+        )
+
+        st.divider()
+
+        nav1, nav2, nav3 = st.columns(3)
+
+        if nav1.button("Analysis"):
+
+            st.switch_page("pages/dashboard.py")
+
+        if nav2.button("Verification"):
+
+            st.switch_page("pages/verification.py")
+
+        if nav3.button("Overview"):
+
+            st.switch_page("app.py")
+
+    except Exception as e:
+
+        st.error(str(e))

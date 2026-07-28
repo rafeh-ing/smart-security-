@@ -1,37 +1,65 @@
-from streamlit_option_menu import option_menu
 import streamlit as st
 
-def sidebar():
+from utils.data_loader import RunData
+
+
+def render():
 
     with st.sidebar:
 
-        selected = option_menu(
+        st.title("SMART SECURITY PLATFORM")
 
-            menu_title="🛡 Smart Security Platform",
+        st.caption("AI-Assisted Vulnerability Analysis")
 
-            options=[
-                "Dashboard",
-                "Scan Results",
-                "Alert Details",
-                "Explainability",
-                "Payload Engine",
-                "Verification",
-                "Reports",
-                "Settings"
-            ],
+        st.divider()
 
-            icons=[
-                "speedometer2",
-                "table",
-                "search",
-                "cpu",
-                "bug",
-                "shield-check",
-                "file-earmark-bar-graph",
-                "gear"
-            ],
-
-            default_index=0,
+        st.page_link(
+            "app.py",
+            label="Overview",
         )
 
-    return selected
+        st.page_link(
+            "pages/live_scan.py",
+            label="Live Scan",
+        )
+
+        st.page_link(
+            "pages/dashboard.py",
+            label="Analysis Dashboard",
+        )
+
+        st.page_link(
+            "pages/scan_results.py",
+            label="Scan Results",
+        )
+
+        st.page_link(
+            "pages/payload_engine.py",
+            label="Payload Intelligence",
+        )
+
+        st.page_link(
+            "pages/reports.py",
+            label="Reports",
+        )
+
+        st.page_link(
+            "pages/settings.py",
+            label="Settings",
+        )
+
+        st.divider()
+
+        if RunData.exists():
+
+            meta = RunData.metadata()
+
+            st.caption("Latest Run")
+
+            st.code(
+                meta.get("run", "-")
+            )
+
+        else:
+
+            st.info("No analysis has been executed yet.")

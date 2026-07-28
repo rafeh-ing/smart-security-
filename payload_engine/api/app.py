@@ -1,14 +1,22 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from payload_engine.api.analysis import analyze_scan
-from payload_engine.api.inference import recommend
-from payload_engine.api.scan_live import run_live_scan
-
+from payload_engine.pipeline.analyze_pipeline import AnalyzePipeline
+from payload_engine.services.scan_service import ScanService
+from payload_engine.services.analysis_service import AnalysisService
+from payload_engine.services.payload_service import PayloadService
+from fastapi import UploadFile, File
+import shutil
+from pathlib import Path
+from payload_engine.pipeline.live_scan_pipeline import LiveScanPipeline
 app = FastAPI(
-    title="Smart Security Payload API",
-    version="1.0"
+    title="Smart Security Platform API",
+    version="2.0.0"
 )
 
+
+# --------------------------------------------------
+# Request Models
+# --------------------------------------------------
 
 class RecommendationRequest(BaseModel):
     query: str
@@ -20,40 +28,88 @@ class LiveScanRequest(BaseModel):
     target_url: str
 
 
+# --------------------------------------------------
+# Root
+# --------------------------------------------------
+
 @app.get("/")
 def root():
+
     return {
         "status": "running",
-        "service": "Smart Security Payload API"
+        "version": "2.0",
+        "service": "Smart Security Platform API"
     }
 
 
+# --------------------------------------------------
+# Payload Recommendation
+# --------------------------------------------------
+
 @app.post("/recommend")
-def recommend_endpoint(req: RecommendationRequest):
-    return recommend(
-        req.query,
-        top_k=req.top_k
+def recommend(req: RecommendationRequest):
+
+    return PayloadService.recommend(
+        query=req.query,
+        top_k=req.top_k,
     )
 
+
+# --------------------------------------------------
+# Live Scan
+# --------------------------------------------------
 
 @app.post("/scan/live")
 def live_scan(req: LiveScanRequest):
 
-    result = run_live_scan(
-    req.project_name,
-    req.target_url
-)
+    result = LiveScanPipeline.run(
 
-    analysis = analyze_scan(
-        result["scan_json"]
-)
+        req.project_name,
+
+        req.target_url
+
+    )
 
     return {
 
         "status": "completed",
 
-        "alerts_found": len(analysis),
+        "run": result["run"],
 
-        "results": analysis
+        "path": result["path"],
 
-}
+        "report": result["report"],
+
+        "alerts": len(result["analysis"])
+
+    }
+@app.post("/scan/upload")
+def upload_scan(file: UploadFile = File(...)):
+
+    uploads = Path("uploads")
+
+    uploads.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    destination = uploads / file.filename
+
+    with open(destination, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    results = AnalyzePipeline.run(destination)
+
+    return {
+
+        "status": "completed",
+
+        "source": "uploaded_scan",
+
+        "filename": file.filename,
+
+        "alerts_found": len(results),
+
+        "results": results
+
+    }

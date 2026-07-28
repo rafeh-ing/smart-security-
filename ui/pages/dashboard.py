@@ -1,116 +1,237 @@
 import streamlit as st
-import pandas as pd
-import plotly.express as px
-from pathlib import Path
-from utils.data_loader import load_dataset, load_payloads
 
-st.set_page_config(page_title="Dashboard", page_icon="🏠", layout="wide")
+from components.header import render as header
+from components.run_info import render as run_info
+from components.metric_card import render as metric_card
+from components.chart import pie, bar
+from components.alert_table import render as alert_table
 
-# Load CSS
-def load_css():
-    with open(Path(__file__).resolve().parent.parent / "styles" / "theme.css") as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
-load_css()
+from utils.data_loader import RunData
 
-df = load_dataset()
 
-st.title("🏠 Executive Dashboard")
+st.set_page_config(
+    page_title="Analysis Dashboard",
+    layout="wide",
+)
 
-# ========================================
-# System Status Indicators
-# ========================================
-st.subheader("System Status")
-col1, col2, col3, col4, col5 = st.columns(5)
+header(
+    "ANALYSIS DASHBOARD",
+    "Machine Learning Analysis, Verification and Reporting",
+)
 
-statuses = {
-    "Dataset": ("🟢", "Loaded", True),
-    "ML Model": ("🟢", "Trained", True),
-    "Payload Library": ("🟢", f"{len(load_payloads())} payloads", True),
-    "Verification": ("🟢", "Ready", True),
-    "SHAP": ("🟢", "Available", True),
-}
+# ==========================================================
+# Load latest run
+# ==========================================================
 
-for col, (name, (icon, desc, ok)) in zip([col1, col2, col3, col4, col5], statuses.items()):
-    col.markdown(f"<div class='card'><h4>{icon} {name}</h4><p>{desc}</p></div>", unsafe_allow_html=True)
+if not RunData.exists():
+    st.error("No completed analysis found.")
+    st.stop()
 
-st.divider()
+meta = RunData.metadata()
+report = RunData.report()
+analysis = RunData.analysis()
+verification = RunData.verification()
 
-# ========================================
-# KPI Cards
-# ========================================
-total = len(df)
-tp = (df["prediction"] == 1).sum()
-fp = (df["prediction"] == 0).sum()
-verified = (df["final_verdict"] == "Verified").sum()
+# Optional model metadata
+try:
+    model = RunData.model_metadata()
+except Exception:
+    model = {}
 
-col1, col2, col3, col4 = st.columns(4)
-col1.metric("Total Alerts", total)
-col2.metric("True Positives", tp, delta=f"{tp/total:.0%}" if total else "0%")
-col3.metric("False Positives", fp, delta=f"{fp/total:.0%}" if total else "0%")
-col4.metric("Verified", verified, delta=f"{verified/total:.0%}" if total else "0%")
+run_info(meta, report)
 
 st.divider()
 
-# ========================================
-# Charts
-# ========================================
-col1, col2 = st.columns(2)
+# ==========================================================
+# Machine Learning Model
+# ==========================================================
 
-with col1:
-    verdict_counts = df["final_verdict"].value_counts().reset_index()
-    verdict_counts.columns = ["Verdict", "Count"]
-    fig = px.pie(verdict_counts, values="Count", names="Verdict", hole=0.5,
-                 title="Verification Outcome", color_discrete_sequence=px.colors.qualitative.Set3)
-    st.plotly_chart(fig, use_container_width=True)
+st.subheader("Machine Learning Model")
 
-with col2:
-    risk_pred = df.groupby(["risk", "prediction"]).size().reset_index(name="Count")
-    risk_pred["prediction"] = risk_pred["prediction"].map({1: "True Positive", 0: "False Positive"})
-    fig = px.bar(risk_pred, x="risk", y="Count", color="prediction", barmode="group",
-                 title="Alerts by Risk and Prediction", color_discrete_sequence=["#00c853", "#ff1744"])
-    st.plotly_chart(fig, use_container_width=True)
+left, right = st.columns(2)
+
+classifier = model.get("model_file", "Unknown")
+
+dataset_size = (
+    model.get("samples")
+    or model.get("dataset_size")
+    or model.get("dataset_samples")
+    or "Unknown"
+)
+
+features = model.get("features", "Unknown")
+
+pca = (
+    model.get("pca_components")
+    or model.get("pca")
+    or "Not Available"
+)
+
+balanced_accuracy = model.get("balanced_accuracy")
+macro_f1 = model.get("macro_f1")
+
+with left:
+
+    st.markdown(
+        f"""
+**Classifier**
+
+{classifier}
+
+**Training Dataset**
+
+{dataset_size:,} samples
+"""
+        if isinstance(dataset_size, int)
+        else f"""
+**Classifier**
+
+{classifier}
+
+**Training Dataset**
+
+{dataset_size}
+"""
+    )
+
+    st.markdown(
+        f"""
+**Features**
+
+{features}
+
+**Dimensionality Reduction**
+
+{pca}
+"""
+    )
+
+with right:
+
+    st.metric(
+        "Balanced Accuracy",
+        (
+            f"{balanced_accuracy:.2%}"
+            if isinstance(balanced_accuracy, (int, float))
+            else "N/A"
+        ),
+    )
+
+    st.metric(
+        "Macro F1",
+        (
+            f"{macro_f1:.2%}"
+            if isinstance(macro_f1, (int, float))
+            else "N/A"
+        ),
+    )
+
+    st.metric(
+        "Deployment",
+        "Production",
+    )
 
 st.divider()
 
-# ========================================
-# Recent Activity & Pipeline
-# ========================================
-col1, col2 = st.columns([2,1])
+# ==========================================================
+# Scan Summary
+# ==========================================================
 
-with col1:
-    st.subheader("📋 Recent Alerts")
-    recent = df.sort_index(ascending=False).head(10)
-    # Simple table with badges
-    display = recent[["alert", "risk", "category", "final_verdict"]].copy()
-    # Convert to HTML with badges (simplified)
-    html = "<table style='width:100%;'>"
-    for _, row in display.iterrows():
-        risk_badge = f"<span class='badge badge-{row['risk'].lower()}'>{row['risk']}</span>"
-        verdict_badge = f"<span class='badge badge-{row['final_verdict'].replace(' ','-').lower()}'>{row['final_verdict']}</span>"
-        html += f"<tr><td>{row['alert']}</td><td>{risk_badge}</td><td>{row['category']}</td><td>{verdict_badge}</td></tr>"
-    html += "</table>"
-    st.markdown(html, unsafe_allow_html=True)
+verified = 0
+manual = 0
+false_positive = 0
 
-with col2:
-    st.subheader("⚙️ Pipeline Status")
-    st.markdown("""
-    <div class="card">
-        <div class="pipeline-step">✅ ZAP Scan</div>
-        <div class="pipeline-step">✅ Feature Extraction</div>
-        <div class="pipeline-step">✅ ML Classification</div>
-        <div class="pipeline-step">✅ Payload Recommendation</div>
-        <div class="pipeline-step">✅ Automatic Verification</div>
-        <div class="pipeline-step">✅ Final Verdict</div>
-    </div>
-    """, unsafe_allow_html=True)
+if not verification.empty and "final_verdict" in verification.columns:
+
+    verified = (
+        verification["final_verdict"] == "Verified"
+    ).sum()
+
+    manual = (
+        verification["final_verdict"] == "Needs Manual Review"
+    ).sum()
+
+    false_positive = (
+        verification["final_verdict"] == "False Positive"
+    ).sum()
+
+total_alerts = report.get("total_alerts", len(analysis))
+
+c1, c2, c3, c4 = st.columns(4)
+
+with c1:
+    metric_card("Alerts", total_alerts)
+
+with c2:
+    metric_card("Verified", verified)
+
+with c3:
+    metric_card("Manual Review", manual)
+
+with c4:
+    metric_card("False Positives", false_positive)
 
 st.divider()
 
-# ========================================
-# Dataset Statistics
-# ========================================
-st.subheader("📊 Dataset Snapshot")
-col1, col2, col3 = st.columns(3)
-col1.metric("Unique URLs", df["url"].nunique())
-col2.metric("Unique Parameters", df["param"].nunique())
-col3.metric("Risk Levels", df["risk"].nunique())
+# ==========================================================
+# Analytics
+# ==========================================================
+
+left, right = st.columns(2)
+
+with left:
+
+    risk_distribution = report.get("risk_distribution")
+
+    if risk_distribution:
+
+        pie(
+            "Risk Distribution",
+            list(risk_distribution.keys()),
+            list(risk_distribution.values()),
+        )
+
+with right:
+
+    categories = report.get("categories")
+
+    if categories:
+
+        bar(
+            "Alert Categories",
+            list(categories.keys()),
+            list(categories.values()),
+        )
+
+st.divider()
+
+# ==========================================================
+# Latest Alerts
+# ==========================================================
+
+st.subheader("Latest Alerts")
+
+if not verification.empty:
+
+    preferred_columns = [
+        "alert",
+        "category",
+        "risk",
+        "prediction",
+        "probability",
+        "final_verdict",
+    ]
+
+    available_columns = [
+        c for c in preferred_columns if c in verification.columns
+    ]
+
+    alert_table(
+        verification[available_columns].head(25)
+    )
+
+else:
+
+    alert_table(
+        analysis.head(25)
+    )

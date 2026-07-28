@@ -49,14 +49,15 @@ CAPTURE_OUTPUT = f"{OUTPUT_DIR}/captured.json"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
+ZAP_PORT = int(os.getenv("ZAP_PORT", "8083"))
+
 zap = ZAPv2(
     apikey=API_KEY,
     proxies={
-        "http": "http://127.0.0.1:8080",
-        "https": "http://127.0.0.1:8080"
-    }
+        "http": f"http://127.0.0.1:{ZAP_PORT}",
+        "https": f"http://127.0.0.1:{ZAP_PORT}",
+    },
 )
-
 print("[+] Target:", TARGET)
 
 # ---- Phase 1: Spider (identical to run_scan.py) ----
@@ -68,11 +69,17 @@ while int(zap.spider.status(sid)) < 100:
 
 # ---- Phase 2: Active scan (identical to run_scan.py) ----
 print("[+] Active scan")
+
 sid = zap.ascan.scan(TARGET)
+
+print("Active Scan ID:", sid)
+
+if not str(sid).isdigit():
+    raise RuntimeError(f"ZAP refused active scan: {sid}")
+
 while int(zap.ascan.status(sid)) < 100:
     print("Active:", zap.ascan.status(sid))
     time.sleep(10)
-
 # ---- Save the standard alert export, same as run_scan.py ----
 alerts = zap.core.alerts()
 with open(SCAN_OUTPUT, "w") as f:
@@ -92,29 +99,36 @@ def endpoint_key(url, method):
 
 def get_or_fetch_baseline(zap_client, url, method):
     key = endpoint_key(url, method)
+
     if key in baseline_cache:
         return baseline_cache[key]
+
     try:
+
         result = zap_client.core.send_request(
             request=f"{method} {key[0]} HTTP/1.1\r\nHost: localhost\r\n\r\n",
             followredirects=True,
         )
-        # send_request's underlying API wraps the actual message dict in
-        # a one-element list (confirmed against the real ZAP daemon: the
-        # raw call crashed with "'list' object has no attribute 'get'"
-        # before this fix, since baseline was being treated as the dict
-        # itself rather than [dict]). Unwrap defensively rather than
-        # assuming the exact shape, in case a future zapv2 version
-        # changes this.
+
+        # Sometimes ZAP returns a list
         if isinstance(result, list):
             result = result[0] if result else None
+
+        # Sometimes it returns a string (error)
+        if isinstance(result, str):
+            result = None
+
+        # Sometimes it returns something unexpected
+        if not isinstance(result, dict):
+            result = None
+
         baseline_cache[key] = result
         return result
+
     except Exception:
+
         baseline_cache[key] = None
         return None
-
-
 captured_rows = []
 skipped_no_message = 0
 

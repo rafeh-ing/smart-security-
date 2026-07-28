@@ -1,0 +1,167 @@
+import platform
+import sys
+
+import streamlit as st
+
+from utils.data_loader import RunData
+
+st.set_page_config(
+    page_title="Settings",
+    page_icon="⚙",
+    layout="wide",
+)
+
+# ==========================================================
+# Load Data
+# ==========================================================
+
+model = RunData.model_metadata()
+analysis = RunData.analysis()
+verification = RunData.verification()
+payload = RunData.payload_metadata()
+env = RunData.environment()
+# ==========================================================
+# Title
+# ==========================================================
+
+st.title("⚙ Settings")
+
+# ==========================================================
+# Application
+# ==========================================================
+
+st.subheader("Application")
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.metric("Version", "1.0.0")
+
+with c2:
+    st.metric("Framework", "Streamlit")
+
+with c3:
+    st.metric("Python", sys.version.split()[0])
+
+st.divider()
+
+# ==========================================================
+# Security Feature Model
+# ==========================================================
+
+st.subheader("Security Feature Model")
+
+classifier = model.get("model_file", "Unknown")
+feature_count = model.get("features", "Unknown")
+
+prediction_threshold = "-"
+
+if (
+    not analysis.empty
+    and "probability" in analysis.columns
+):
+    prediction_threshold = (
+        f"{analysis['probability'].min():.2f}"
+    )
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.metric("Classifier", classifier)
+
+with c2:
+    st.metric("Features", feature_count)
+
+with c3:
+    st.metric("Prediction Threshold", prediction_threshold)
+
+st.divider()
+
+# ==========================================================
+# Verification Engine
+# ==========================================================
+
+st.subheader("Verification Engine")
+
+verified = (
+    not verification.empty
+    and "final_verdict" in verification.columns
+)
+
+c1, c2 = st.columns(2)
+
+with c1:
+    st.success("sqlmap Enabled")
+
+with c2:
+    st.success("XSStrike Enabled")
+
+if verified:
+
+    st.info(
+        f"Verification results loaded ({len(verification)} alerts)."
+    )
+
+else:
+
+    st.warning(
+        "No verification results available."
+    )
+
+st.divider()
+
+# ==========================================================
+# Current Run
+# ==========================================================
+
+st.subheader("Current Run")
+
+meta = RunData.metadata()
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.metric(
+        "Run",
+        meta.get("run", "-"),
+    )
+
+with c2:
+    st.metric(
+        "Alerts",
+        len(analysis),
+    )
+
+with c3:
+    st.metric(
+        "Timestamp",
+        meta.get("timestamp", "-"),
+    )
+
+st.divider()
+
+# ==========================================================
+# Environment
+# ==========================================================
+
+st.subheader("Environment")
+
+c1, c2, c3 = st.columns(3)
+
+with c1:
+    st.metric(
+        "Platform",
+        platform.system(),
+    )
+
+with c2:
+    st.metric(
+        "Python",
+        sys.version.split()[0],
+    )
+
+with c3:
+    st.metric(
+        "Streamlit",
+        st.__version__,
+    )
