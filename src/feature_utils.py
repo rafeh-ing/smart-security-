@@ -62,14 +62,54 @@ def build_features(df, feature_list):
     df["alerts_on_endpoint"] = df.groupby("url")["url"].transform("count")
     df["distinct_params_on_endpoint"] = df.groupby("url")["param"].transform("nunique")
 
-    method_dummies = pd.get_dummies(df.get("method", "UNKNOWN").fillna("UNKNOWN"), prefix="method")
-    loc_dummies = pd.get_dummies(df["param_location"], prefix="param_loc")
+    method_dummies = pd.get_dummies(
+        df.get("method", "UNKNOWN").fillna("UNKNOWN"),
+        prefix="method"
+    )
 
-    X = pd.concat([df, method_dummies, loc_dummies], axis=1)
+    loc_dummies = pd.get_dummies(
+        df["param_location"],
+        prefix="param_loc"
+    )
+
+    category_dummies = pd.get_dummies(
+        df.get("category", "Other").fillna("Other"),
+        prefix="cat"
+    )
+
+    X = pd.concat(
+        [
+            df,
+            method_dummies,
+            loc_dummies,
+            category_dummies
+        ],
+        axis=1
+    )
 
     for col in feature_list:
         if col not in X.columns:
             X[col] = 0
     X_clean = X[feature_list].fillna(0)
+
+    # =========================================================
+    # FOCUSED DEBUG – check specific category dummy columns
+    # =========================================================
+    print("\n========== FEATURE CHECK ==========\n")
+    print(df[["alert", "category"]].head())
+    print()
+    print(
+        X[
+            [
+                "cat_cmdi",
+                "cat_pathtraver",
+                "cat_securecookie",
+                "cat_sqli",
+                "cat_xss",
+            ]
+        ].head()
+    )
+    print("\n===================================\n")
+    # =========================================================
 
     return X_clean, df

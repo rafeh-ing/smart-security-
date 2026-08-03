@@ -8,3 +8,138 @@ raw/
 processed/final/*.json
 labeling/auto_labeled/*.csv
 expectedresults.csv
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VSCode
+.vscode/
+
+# IDE
+.idea/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models
+models/*.pkl
+models/*.joblib
+models/*.onnx
+models/*.pt
+
+# Dataset (optional if too large)
+data/raw/
+archive/
+processed/
+
+# Docker
+*.tar
+
+# Environment
+.env
+
+# Cache
+.cache/
+############################
+# Python
+############################
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+############################
+# Jupyter
+############################
+.ipynb_checkpoints/
+
+############################
+# IDE
+############################
+.vscode/
+.idea/
+
+############################
+# OS
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Runtime
+############################
+processed/runtime/
+uploads/
+runs/*
+!runs/.gitkeep
+
+############################
+# Logs
+############################
+logs/
+*.log
+
+############################
+# Environment
+############################
+.env
+
+############################
+# Models (keep if downloading separately)
+############################
+models/*.pkl
+models/*.joblib
+models/*.onnx
+models/*.pt
+models/*.pth
+
+############################
+# Temporary
+############################
+tmp/
+temp/
+# Virtual environment
+venv/
+
+# Generated data
+runs/*
+!runs/.gitkeep
+runs/latest
+
+processed/
+uploads/
+
+# Large datasets
+labeling/
+raw/
+
+# Downloaded security tools
+tools/
+payload_engine/raw/
+
+# Logs
+*.log
+logs/
+
+# Python cache
+__pycache__/
+*.pyc

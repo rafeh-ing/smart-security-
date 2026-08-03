@@ -1,258 +1,444 @@
 import json
-
 import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 from utils.data_loader import RunData
 
 st.set_page_config(
-    page_title="Reports",
-    page_icon="📑",
+    page_title="Security Assessment Report",
     layout="wide",
 )
 
-# ==========================================================
-# Load Data
-# ==========================================================
+st.markdown("""
+<style>
+.block-container { padding-top: 1rem; }
+.metric-card {
+    border-radius: 12px;
+    padding: 15px;
+    background: #111827;
+    border: 1px solid #30363d;
+}
+.small-title { font-size: 13px; color: #9ca3af; }
+.big-title { font-size: 26px; font-weight: 700; }
+</style>
+""", unsafe_allow_html=True)
 
+# ---------------------------------------------------------
+# Load latest run – use merged_data() if available
+# ---------------------------------------------------------
 analysis = RunData.analysis()
-verification = RunData.verification()
 report = RunData.report()
 meta = RunData.metadata()
 
-# Prefer verification results if available
-df = verification if not verification.empty else analysis
-
-st.title("📑 Report Center")
+df = RunData.merged_data()
+if df.empty:
+    df = analysis
 
 if df.empty:
-    st.warning("No analysis results available.")
+    st.warning("No scan results available.")
     st.stop()
 
-# ==========================================================
-# Helper Functions
-# ==========================================================
-
-
-def has(column: str) -> bool:
+# ---------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------
+def has(column):
     return column in df.columns
 
+def csv_download(frame):
+    return frame.to_csv(index=False).encode("utf-8")
 
-def csv_download(dataframe: pd.DataFrame):
-    return dataframe.to_csv(index=False).encode("utf-8")
+def json_download(frame):
+    return frame.to_json(orient="records", indent=2).encode("utf-8")
 
+# ---------------------------------------------------------
+# Executive Summary
+# ---------------------------------------------------------
+st.title("Security Assessment Report")
 
-def json_download(dataframe: pd.DataFrame):
-    return dataframe.to_json(
-        orient="records",
-        indent=2,
-    ).encode("utf-8")
+scan_name = meta.get("scan_name", "Latest Scan")
+scan_date = meta.get("timestamp", "Unknown")
+scanner = meta.get("scanner", "OWASP ZAP")
+model = meta.get("model", "XGBoost")
 
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Target", meta.get("target", "Unknown"))
+c2.metric("Scanner", scanner)
+c3.metric("ML Model", model)
+c4.metric("Scan", scan_name)
+st.caption(f"Generated : {scan_date}")
+st.divider()
 
-# ==========================================================
-# Dataset Summary
-# ==========================================================
+# ---------------------------------------------------------
+# KPI Cards – corrected metrics
+# ---------------------------------------------------------
+total_alerts = len(df)
 
-with st.expander("📊 Dataset Summary", expanded=True):
+predicted_tp = 0
+predicted_fp = 0
+if "prediction" in df.columns:
+    pred = df["prediction"]
+    # Handle various types: bool, int, float, string
+    if pred.dtype == bool:
+        predicted_tp = int(pred.sum())
+        predicted_fp = int((~pred).sum())
+    elif str(pred.dtype).startswith(("int", "float")):
+        predicted_tp = int((pred >= 1).sum())
+        predicted_fp = int((pred < 1).sum())
+    else:
+        s = pred.astype(str).str.lower()
+        predicted_tp = int(s.isin(["1", "true", "verified", "yes"]).sum())
+        predicted_fp = len(df) - predicted_tp
 
-    total_alerts = len(df)
+verified_tp = 0
+verified_fp = 0
+if "final_verdict" in df.columns:
+    verdict = df["final_verdict"].astype(str).str.lower()
+    verified_tp = int(verdict.eq("verified").sum())
+    verified_fp = int(verdict.eq("false positive").sum())
 
-    total_features = len(df.columns)
+high_risk = 0
+if "risk" in df.columns:
+    risk_lower = df["risk"].astype(str).str.lower()
+    high_risk = int(risk_lower.eq("high").sum())
 
-    categories = (
-        df["category"].nunique()
-        if has("category")
-        else 0
-    )
+avg_probability = 0
+if "probability" in df.columns:
+    avg_probability = df["probability"].mean() * 100
 
-    verified_rate = "-"
+k1, k2, k3, k4, k5 = st.columns(5)
 
-    if has("final_verdict"):
+k1.metric("Total Alerts", total_alerts)
 
-        verified_rate = (
-            df["final_verdict"]
-            .eq("Verified")
-            .mean()
-        )
+k2.metric(
+    "Predicted Vulnerabilities",
+    predicted_tp,
+    help="Alerts classified as real vulnerabilities by the ML model."
+)
 
-        verified_rate = f"{verified_rate:.1%}"
+k3.metric(
+    "Predicted False Positives",
+    predicted_fp,
+    help="Alerts classified as scanner noise by the ML model."
+)
 
-    c1, c2, c3, c4 = st.columns(4)
+k4.metric("High Risk", high_risk)
 
-    c1.metric(
-        "Alerts",
-        total_alerts,
-    )
+k5.metric(
+    "Average ML Probability",
+    f"{avg_probability:.1f}%"
+)
 
-    c2.metric(
-        "Columns",
-        total_features,
-    )
+# ---- Verification Results (optional) ----
+if "final_verdict" in df.columns and (verified_tp + verified_fp) > 0:
+    st.subheader("Verification Results")
+    a, b = st.columns(2)
+    a.metric("Verified Vulnerabilities", verified_tp)
+    b.metric("Confirmed False Positives", verified_fp)
 
-    c3.metric(
-        "Categories",
-        categories,
-    )
+st.divider()
 
-    c4.metric(
-        "Verification Rate",
-        verified_rate,
-    )
+# ---------------------------------------------------------
+# Interactive Security Dashboard
+# ---------------------------------------------------------
+st.header("Security Dashboard")
+tab1, tab2, tab3 = st.tabs(["Overview", "Risk Analysis", "Attack Surface"])
 
-    st.divider()
+with tab1:
+    r1, r2 = st.columns(2)
+    with r1:
+        st.subheader("Severity Distribution")
+        if has("risk"):
+            severity = (
+                df["risk"]
+                .fillna("Unknown")
+                .astype(str)
+                .str.replace(r"\(.*", "", regex=True)
+                .str.strip()
+            )
+            severity = severity.replace({"Informational": "Info"})
+            fig = px.pie(names=severity, hole=0.55, title="Alert Severity")
+            fig.update_traces(textinfo="percent+label")
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Risk information unavailable.")
 
-    st.subheader("Dataset Statistics")
+    with r2:
+        st.subheader("ML Predictions")
+        if has("prediction"):
+            mapping = {1: "Verified", 0: "False Positive"}
+            if df["prediction"].dtype == bool:
+                pred_vals = df["prediction"].astype(int)
+            else:
+                pred_vals = df["prediction"]
+            pred = pred_vals.map(mapping).fillna("Unknown")
+            fig = px.pie(names=pred, hole=0.60, title="Prediction Results")
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Predictions unavailable.")
 
-    st.dataframe(
-        df.describe(include="all"),
-        width="stretch",
-    )
-
-    st.divider()
-
+with tab2:
     c1, c2 = st.columns(2)
-
     with c1:
-
-        st.download_button(
-            "⬇ Download CSV",
-            data=csv_download(df),
-            file_name="analysis_report.csv",
-            mime="text/csv",
-            width="stretch",
-        )
+        st.subheader("Top Categories")
+        if has("category"):
+            counts = (
+                df["category"]
+                .fillna("Unknown")
+                .value_counts()
+                .head(15)
+                .sort_values()
+            )
+            fig = px.bar(counts, orientation="h", title="Categories")
+            fig.update_layout(yaxis_title="", xaxis_title="Alerts")
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("No category information.")
 
     with c2:
+        st.subheader("Prediction Confidence")
+        if has("probability"):
+            fig = px.histogram(df, x="probability", nbins=25, title="ML Confidence")
+            fig.update_layout(xaxis_title="Probability", yaxis_title="Alerts")
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("Probability unavailable.")
 
-        st.download_button(
-            "⬇ Download JSON",
-            data=json_download(df),
-            file_name="analysis_report.json",
-            mime="application/json",
-            width="stretch",
+with tab3:
+    d1, d2 = st.columns(2)
+    with d1:
+        st.subheader("Top Vulnerable URLs")
+        if has("url"):
+            urls = (
+                df["url"]
+                .fillna("Unknown")
+                .value_counts()
+                .head(15)
+                .sort_values()
+            )
+            fig = px.bar(urls, orientation="h", title="Affected Endpoints")
+            fig.update_layout(yaxis_title="", xaxis_title="Alerts")
+            st.plotly_chart(fig, use_container_width=True)
+        else:
+            st.info("No URL information.")
+
+    with d2:
+        st.subheader("Overall Risk Score")
+        score = 0
+        if has("risk"):
+            risk_series = df["risk"].astype(str).str.lower()
+            score = (
+                risk_series.eq("high").sum() * 4
+                + risk_series.eq("medium").sum() * 2
+                + risk_series.eq("low").sum() * 1
+            )
+        score = min(score, 100)
+
+        gauge = go.Figure(
+            go.Indicator(
+                mode="gauge+number",
+                value=score,
+                title={"text": "Risk Score"},
+                gauge={
+                    "axis": {"range": [0, 100]},
+                    "bar": {"thickness": 0.35},
+                    "steps": [
+                        {"range": [0, 25], "color": "#00cc96"},
+                        {"range": [25, 50], "color": "#FECB52"},
+                        {"range": [50, 75], "color": "#FFA15A"},
+                        {"range": [75, 100], "color": "#EF553B"},
+                    ],
+                },
+            )
         )
+        gauge.update_layout(height=420)
+        st.plotly_chart(gauge, use_container_width=True)
 
-# ==========================================================
-# Prediction Report
-# ==========================================================
+st.divider()
 
-with st.expander("🤖 Prediction Report"):
+# ---------------------------------------------------------
+# Findings Explorer
+# ---------------------------------------------------------
+st.header("Findings Explorer")
+left, right = st.columns([1, 3])
 
+with left:
+    severity_filter = st.multiselect(
+        "Severity",
+        sorted(df["risk"].dropna().astype(str).unique()) if has("risk") else [],
+    )
+    category_filter = st.multiselect(
+        "Category",
+        sorted(df["category"].dropna().astype(str).unique()) if has("category") else [],
+    )
     if has("prediction"):
+        prediction_filter = st.multiselect("Prediction", ["Verified", "False Positive"])
+    else:
+        prediction_filter = []
 
-        positives = int((df["prediction"] == 1).sum())
+    probability = st.slider("Minimum ML Confidence", 0.0, 1.0, 0.50, 0.01)
+    search = st.text_input("Search URL / Alert")
 
-        negatives = int((df["prediction"] == 0).sum())
+# ---------------------------------------------------------
+# Filtering
+# ---------------------------------------------------------
+filtered = df.copy()
 
-        probability = "-"
+if severity_filter and has("risk"):
+    filtered = filtered[filtered["risk"].astype(str).isin(severity_filter)]
+
+if category_filter and has("category"):
+    filtered = filtered[filtered["category"].astype(str).isin(category_filter)]
+
+if prediction_filter and has("prediction"):
+    # Convert prediction to consistent int representation
+    pred_vals = filtered["prediction"]
+    if pred_vals.dtype == bool:
+        pred_ints = pred_vals.astype(int)
+    elif str(pred_vals.dtype).startswith(("int", "float")):
+        pred_ints = pred_vals
+    else:
+        s = pred_vals.astype(str).str.lower()
+        pred_ints = s.isin(["1", "true", "verified", "yes"]).astype(int)
+    mask = pd.Series(False, index=filtered.index)
+    if "Verified" in prediction_filter:
+        mask |= pred_ints >= 1
+    if "False Positive" in prediction_filter:
+        mask |= pred_ints < 1
+    filtered = filtered[mask]
+
+if has("probability"):
+    filtered = filtered[filtered["probability"] >= probability]
+
+if search:
+    mask = pd.Series(False, index=filtered.index)
+    if has("alert"):
+        mask |= filtered["alert"].astype(str).str.contains(search, case=False, na=False)
+    if has("url"):
+        mask |= filtered["url"].astype(str).str.contains(search, case=False, na=False)
+    filtered = filtered[mask]
+
+# ---------------------------------------------------------
+# Summary
+# ---------------------------------------------------------
+with right:
+    st.success(f"Displaying {len(filtered)} of {len(df)} findings.")
+    display_columns = [
+        c for c in [
+            "alert", "risk", "prediction", "probability",
+            "category", "url", "parameter", "final_verdict"
+        ] if has(c)
+    ]
+    st.dataframe(
+        filtered[display_columns],
+        use_container_width=True,
+        hide_index=True,
+        height=450,
+    )
+
+# ---------------------------------------------------------
+# Detailed Findings
+# ---------------------------------------------------------
+st.divider()
+st.header("Finding Details")
+
+if len(filtered):
+    options = filtered.index.tolist()
+    selected = st.selectbox(
+        "Select a finding",
+        options,
+        format_func=lambda i: filtered.loc[i, "alert"],
+    )
+    row = filtered.loc[selected]
+
+    left, right = st.columns([2, 1])
+
+    with left:
+        st.subheader(row.get("alert", "Unknown"))
+        st.markdown(f"**URL:** `{row.get('url','-')}`")
+        st.markdown(f"**Parameter:** `{row.get('parameter','-')}`")
+        st.markdown(f"**Category:** {row.get('category','-')}")
+        st.markdown(f"**Severity:** {row.get('risk','-')}")
+        st.markdown("**Evidence**")
+        st.code(str(row.get("evidence", "No evidence")), language="text")
+
+    with right:
+        if has("prediction"):
+            # Determine verdict string robustly
+            pred_val = row.get("prediction")
+            if isinstance(pred_val, bool):
+                verdict = "Verified" if pred_val else "False Positive"
+            elif isinstance(pred_val, (int, float)):
+                verdict = "Verified" if pred_val >= 1 else "False Positive"
+            else:
+                s = str(pred_val).lower()
+                verdict = "Verified" if s in ("1", "true", "verified", "yes") else "False Positive"
+            st.metric("Prediction", verdict)
 
         if has("probability"):
+            st.metric("Confidence", f"{row['probability']:.2%}")
 
-            probability = f"{df['probability'].mean():.2%}"
+        if has("final_verdict"):
+            st.metric("Verification", row["final_verdict"])
 
-        c1, c2, c3 = st.columns(3)
+# ---------------------------------------------------------
+# Recommendations
+# ---------------------------------------------------------
+st.divider()
+st.header("Recommendations")
 
-        c1.metric(
-            "Predicted Vulnerabilities",
-            positives,
-        )
+recommendations = []
+if has("category"):
+    cats = filtered["category"].astype(str).unique()
+    if "sqli" in cats:
+        recommendations.append("Use parameterized SQL queries and prepared statements.")
+    if "xss" in cats:
+        recommendations.append("Sanitize and encode user-controlled output.")
+    if "cmdi" in cats:
+        recommendations.append("Never execute user input directly in system commands.")
+    if "securecookie" in cats:
+        recommendations.append("Enable Secure, HttpOnly and SameSite cookie attributes.")
+    if "Security Header" in cats:
+        recommendations.append("Deploy CSP, HSTS, X-Frame-Options and X-Content-Type-Options.")
+    if "pathtraver" in cats:
+        recommendations.append("Normalize file paths and restrict filesystem access.")
 
-        c2.metric(
-            "Predicted False Positives",
-            negatives,
-        )
+if recommendations:
+    for i, rec in enumerate(recommendations, 1):
+        st.info(f"Priority {i}: {rec}")
+else:
+    st.success("No major remediation recommendations generated.")
 
-        c3.metric(
-            "Average Probability",
-            probability,
-        )
+# ---------------------------------------------------------
+# Export Center
+# ---------------------------------------------------------
+st.divider()
+st.header("Export Center")
 
-        export_columns = [
-            c
-            for c in [
-                "alert",
-                "prediction",
-                "probability",
-                "risk",
-                "category",
-            ]
-            if has(c)
-        ]
+c1, c2, c3 = st.columns(3)
 
-        st.download_button(
-            "⬇ Download Prediction Report",
-            data=csv_download(df[export_columns]),
-            file_name="prediction_report.csv",
-            mime="text/csv",
-            width="stretch",
-        )
+with c1:
+    st.download_button(
+        "Download CSV",
+        data=csv_download(filtered),
+        file_name="security_report.csv",
+        mime="text/csv",
+        use_container_width=True,
+    )
 
-    else:
+with c2:
+    st.download_button(
+        "Download JSON",
+        data=json_download(filtered),
+        file_name="security_report.json",
+        mime="application/json",
+        use_container_width=True,
+    )
 
-        st.info("Prediction results are not available.")
-
-# ==========================================================
-# Verification Report
-# ==========================================================
-
-with st.expander("✅ Verification Report"):
-
-    if has("final_verdict"):
-
-        verdicts = df["final_verdict"].value_counts()
-
-        st.bar_chart(
-            verdicts,
-            width="stretch",
-        )
-
-        st.dataframe(
-            verdicts.rename_axis("Verdict")
-            .reset_index(name="Count"),
-            width="stretch",
-        )
-
-        export_columns = [
-            c
-            for c in [
-                "alert",
-                "risk",
-                "category",
-                "prediction",
-                "probability",
-                "final_verdict",
-                "url",
-                "parameter",
-            ]
-            if has(c)
-        ]
-
-        st.download_button(
-            "⬇ Download Verification Report",
-            data=csv_download(df[export_columns]),
-            file_name="verification_report.csv",
-            mime="text/csv",
-            width="stretch",
-        )
-
-    else:
-
-        st.info(
-            "No verification results are available."
-        )
-
-# ==========================================================
-# Run Metadata
-# ==========================================================
-
-with st.expander("ℹ Analysis Run"):
-
-    st.json(meta)
-
-# ==========================================================
-# Raw Report
-# ==========================================================
-
-with st.expander("📄 Raw Report"):
-
-    st.json(report)
+with c3:
+    st.button(
+        "PDF Report (Coming Soon)",
+        use_container_width=True,
+        disabled=True,
+    )
