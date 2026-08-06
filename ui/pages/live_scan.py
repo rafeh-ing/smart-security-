@@ -5,9 +5,9 @@ from pathlib import Path
 from components.header import render as header
 from components.sidebar import render as sidebar
 from utils.data_loader import RunData
+import os
 
-API_BASE = "http://127.0.0.1:8000"
-
+API_BASE = os.getenv("API_URL", "http://localhost:8000")
 st.set_page_config(
     page_title="Scanner",
     layout="wide",

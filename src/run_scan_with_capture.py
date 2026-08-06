@@ -49,26 +49,37 @@ CAPTURE_OUTPUT = f"{OUTPUT_DIR}/captured.json"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-ZAP_PORT = int(os.getenv("ZAP_PORT", "8083"))
+# ---- ZAP initialization ----
+ZAP_HOST = os.getenv("ZAP_HOST", "zap")
+ZAP_PORT = os.getenv("ZAP_PORT", "8080")
 
 zap = ZAPv2(
     apikey=API_KEY,
     proxies={
-        "http": f"http://127.0.0.1:{ZAP_PORT}",
-        "https": f"http://127.0.0.1:{ZAP_PORT}",
+        "http": f"http://{ZAP_HOST}:{ZAP_PORT}",
+        "https": f"http://{ZAP_HOST}:{ZAP_PORT}",
     },
 )
+# ---------------------------------------
+
 print("[+] Target:", TARGET)
 
-# ---- Phase 1: Spider (identical to run_scan.py) ----
+# ---- Phase 1: Spider ----
 print("[+] Spider")
 sid = zap.spider.scan(TARGET)
 while int(zap.spider.status(sid)) < 100:
     print("Spider:", zap.spider.status(sid))
     time.sleep(5)
 
-# ---- Phase 2: Active scan (identical to run_scan.py) ----
+# ---- Phase 2: Active scan ----
 print("[+] Active scan")
+
+# Disable the DOM XSS scanner (plugin 40026), which is crashing ZAP
+try:
+    zap.ascan.disable_scanners("40026")
+    print("[+] Disabled DOM XSS scanner (40026)")
+except Exception as e:
+    print("[!] Could not disable scanner:", e)
 
 sid = zap.ascan.scan(TARGET)
 
@@ -77,14 +88,34 @@ print("Active Scan ID:", sid)
 if not str(sid).isdigit():
     raise RuntimeError(f"ZAP refused active scan: {sid}")
 
-while int(zap.ascan.status(sid)) < 100:
-    print("Active:", zap.ascan.status(sid))
-    time.sleep(10)
-# ---- Save the standard alert export, same as run_scan.py ----
+# === MODIFIED LOOP ===
+while True:
+    status = zap.ascan.status(sid)
+    print("Active:", status)
+
+    if int(status) >= 100:
+        break
+
+    time.sleep(2)
+
+print("[+] Active scan finished")
+# =======================
+
+# === ADDED DEBUGGING ===
+print("[+] Fetching alerts")
 alerts = zap.core.alerts()
+print("Alerts:", len(alerts))
+# =======================
+
+# ---- Save the standard alert export ----
+# === MODIFIED SAVE BLOCK ===
+print("Saving scan...")
+
 with open(SCAN_OUTPUT, "w") as f:
     json.dump(alerts, f, indent=4)
-print("[+] Saved", len(alerts), "alerts to", SCAN_OUTPUT)
+
+print("[+] Saved", len(alerts), "alerts")
+# ===========================
 
 # ---- Phase 3: Capture request/response + derive evidence features ----
 print("[+] Capturing request/response pairs and deriving evidence features")

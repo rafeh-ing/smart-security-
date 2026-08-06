@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+
+    container_name: smart-security-zap
+
+    command:
+      - zap.sh
+      - -daemon
+      - -host
+      - 0.0.0.0
+      - -port
+      - "8080"
+      - -config
+      - api.key=smart-security-key
+      - -config
+      - api.addrs.addr.name=.*
+      - -config
+      - api.addrs.addr.regex=true
+
+    ports:
+      - "8083:8080"
+
+    restart: unless-stopped
+
+  api:
+
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+
+    container_name: smart-security-api
+
+    restart: unless-stopped
+
+    depends_on:
+      - zap
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      ZAP_HOST: zap
+      ZAP_PORT: 8080
+
+    volumes:
+      - .:/app
+      - ./models:/app/models
+      - ./processed:/app/processed
+      - ./runs:/app/runs
+      - ./uploads:/app/uploads
+
+  ui:
+
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+
+    container_name: smart-security-ui
+
+    restart: unless-stopped
+
+    depends_on:
+      - api
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      API_URL: http://api:8000
+
+    volumes:
+      - .:/app

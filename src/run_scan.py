@@ -5,91 +5,52 @@ import os
 import sys
 
 
-API_KEY="smart-security-key"
-
+API_KEY = "smart-security-key"
 
 if len(sys.argv) < 3:
-    print(
-        "Usage: python run_scan.py <name> <url>"
-    )
+    print("Usage: python run_scan.py <name> <url>")
     exit()
 
+NAME = sys.argv[1]
+TARGET = sys.argv[2]
 
-NAME=sys.argv[1]
-TARGET=sys.argv[2]
+OUTPUT = f"raw/zap_reports/{NAME}/scan.json"
 
+os.makedirs(f"raw/zap_reports/{NAME}", exist_ok=True)
 
-OUTPUT=f"raw/zap_reports/{NAME}/scan.json"
+# ---- ZAP initialization with environment variables ----
+ZAP_HOST = os.getenv("ZAP_HOST", "zap")
+ZAP_PORT = os.getenv("ZAP_PORT", "8080")
 
-
-os.makedirs(
-    f"raw/zap_reports/{NAME}",
-    exist_ok=True
-)
-
-
-zap=ZAPv2(
+zap = ZAPv2(
     apikey=API_KEY,
     proxies={
-        "http":"http://127.0.0.1:8080",
-        "https":"http://127.0.0.1:8080"
-    }
+        "http": f"http://{ZAP_HOST}:{ZAP_PORT}",
+        "https": f"http://{ZAP_HOST}:{ZAP_PORT}",
+    },
 )
-
+# ------------------------------------------------------
 
 print("[+] Target:", TARGET)
 
-
 # Spider
-
 print("[+] Spider")
-
-sid=zap.spider.scan(TARGET)
-
+sid = zap.spider.scan(TARGET)
 while int(zap.spider.status(sid)) < 100:
-    print(
-        "Spider:",
-        zap.spider.status(sid)
-    )
+    print("Spider:", zap.spider.status(sid))
     time.sleep(5)
 
-
 # Active scan
-
 print("[+] Active scan")
-
-sid=zap.ascan.scan(TARGET)
-
-
+sid = zap.ascan.scan(TARGET)
 while int(zap.ascan.status(sid)) < 100:
-    print(
-        "Active:",
-        zap.ascan.status(sid)
-    )
+    print("Active:", zap.ascan.status(sid))
     time.sleep(10)
 
+alerts = zap.core.alerts()
 
+with open(OUTPUT, "w") as f:
+    json.dump(alerts, f, indent=4)
 
-alerts=zap.core.alerts()
-
-
-with open(
-    OUTPUT,
-    "w"
-) as f:
-    json.dump(
-        alerts,
-        f,
-        indent=4
-    )
-
-
-print(
-    "[+] Saved",
-    len(alerts),
-    "alerts"
-)
-
-print(
-    OUTPUT
-)
+print("[+] Saved", len(alerts), "alerts")
+print(OUTPUT)

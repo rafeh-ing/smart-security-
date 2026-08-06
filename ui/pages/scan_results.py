@@ -15,8 +15,9 @@ from components.payload_card import render as payload_card
 from components.verification_pipeline import render as verification_pipeline
 from utils.data_loader import RunData
 
-API_BASE = "http://127.0.0.1:8000"
+import os
 
+API_BASE = os.getenv("API_URL", "http://localhost:8000")
 st.set_page_config(
     page_title="Alert Investigation",
     layout="wide",
