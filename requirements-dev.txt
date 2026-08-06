@@ -1,0 +1,14 @@
+-r requirements-api.txt
+-r requirements-ui.txt
+
+pytest
+
+black
+
+ruff
+
+jupyter
+
+notebook
+
+ipykernel
